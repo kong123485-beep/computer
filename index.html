@@ -1,5 +1,26 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="zh-Hant"><head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>溫習筆記 · 主頁</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#1c2733;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.6;font-size:16px}
 header{background:#fff;border-bottom:1px solid #e2e8ee;padding:22px 16px 16px}header h1{font-size:24px;margin:0;line-height:1.3}header p{margin:8px 0 0;color:#5b6b7a;font-size:14px}
@@ -13,7 +34,7 @@ footer{text-align:center;color:#8a99a8;font-size:13px;padding:24px 0}.hide{displ
 </style></head><body>
 <header><div style="max-width:820px;margin:auto"><h1>📚 溫習筆記 · 主頁</h1><p>全部筆記同計算機，一個主頁入晒 · 手機版 · 淺色底</p></div></header>
 <div class="wrap">
-<div class="search"><input id="q" placeholder="搜尋，例如：CCNA、DSE、計算機…" oninput="filter()"></div>
+<div class="search"><input id="q" placeholder="搜尋，例如：CCNA、DSE、計算機、Swift、LeetCode…" oninput="filter()"></div>
 
 <h2>證書考試 · 筆記</h2>
 <div class="grid" id="cert">
@@ -29,8 +50,14 @@ footer{text-align:center;color:#8a99a8;font-size:13px;padding:24px 0}.hide{displ
 <a class="card" href="Lcci-Pro-Calculator.html"><span class="badge" style="background:#ffedd5;color:#9a3412">LCCI PRO CALC</span><h3>Lcci Pro Calculator</h3><p>Professional LCCI financial calculator. Tax, costing, depreciation, business calculations with exam-mode and practice mode.</p><div class="file">Lcci-Pro-Calculator.html</div><div class="go">開啟計算機 →</div></a>
 </div>
 
-<div class="note"><b>已刪除 / 清走：</b>CCNA 200-301 Cheatsheet、README.md 連結、舊版黑色底、重複裝飾區塊。呢個 index 只保留上面 6 個真檔案，全部用相對連結，同一個資料夾入面直接開到，唔使靠 GitHub 絕對連結。</div>
+<h2>寫 App · 面試題</h2>
+<div class="grid" id="coding">
+<a class="card" href="leetcode_x5f_10_x5f_easy.html"><span class="badge" style="background:#e0f2fe;color:#075985">LEETCODE</span><h3>LeetCode 10 題 Easy</h3><p>新手入門 10 條 Easy 題，Swift 練邏輯 + 面試題型。每日做 1 條，好過一日做 10 條。</p><div class="file">leetcode_x5f_10_x5f_easy.html</div><div class="go">開啟筆記 →</div></a>
+<a class="card" href="swift_x5f_app_x5f_syntax.html"><span class="badge" style="background:#fef9c3;color:#854d0e">SWIFT</span><h3>Swift 寫 App 常用語法</h3><p>寫 App 常用語法：var / let、Optional ??、@State、VStack / HStack、List、Navigation、TabView、Picker、Alert。</p><div class="file">swift_x5f_app_x5f_syntax.html</div><div class="go">開啟筆記 →</div></a>
+</div>
+
+<div class="note"><b>已刪除 / 清走：</b>CCNA 200-301 Cheatsheet、README.md 連結、舊版黑色底、重複裝飾區塊。呢個 index 只保留上面 8 個真檔案，全部用相對連結，同一個資料夾入面直接開到，唔使靠 GitHub 絕對連結。</div>
 </div>
 <footer>溫習筆記 · 離線可用 · 建議用手機瀏覽器開啟</footer>
 <script>function filter(){var q=document.getElementById('q').value.trim().toLowerCase();document.querySelectorAll('a.card').forEach(c=>{c.classList.toggle('hide',q&&!c.textContent.toLowerCase().includes(q))})}</script>
-</body></html>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
