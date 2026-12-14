@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LeetCode 10 題 Swift 新手必練</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f6f8fa;color:#1a1a1a;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;padding:14px}
+.wrap{max-width:920px;margin:auto} h1{font-size:27px;margin:6px 0 4px} .sub{color:#666;font-size:15px;margin-bottom:14px;line-height:1.6}
+.card{background:#fff;border:1px solid #e5e8ec;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.card h2{font-size:20px;margin:0 0 6px} .meta{margin-bottom:10px} .tag{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;margin-right:6px}
+.easy{background:#e6f7ee;color:#0a7a42} .topic{background:#eef4ff;color:#0b5cff} .time{background:#fff3e0;color:#9a5a00}
+.desc{font-size:15px;color:#333;line-height:1.7;margin-bottom:10px}
+h3{font-size:16px;margin:14px 0 6px} pre{background:#f1f4f8;border-radius:12px;padding:12px;overflow-x:auto;font-size:14px;line-height:1.6;margin:0;white-space:pre-wrap;word-break:break-word}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace} .tip{background:#fff8e1;border:1px solid #ffe29a;border-radius:12px;padding:12px;font-size:15px;line-height:1.7}
+.key{background:#f0f7ff;border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.6;margin-top:10px}
+@media print{body{background:#fff;padding:0} .card{box-shadow:none;break-inside:avoid}}
+</style></head><body><div class="wrap">
+<h1>💻 LeetCode 10 題 · Swift 新手必練</h1>
+<div class="sub">由淺入深排好 · 每日做 1 條 · 做完 10 條就識晒面試基本功<br>建議次序：1 → 10，唔好跳住做</div>
+
+<div class="tip"><b>點練最有效？</b><br>1. 睇題目，先自己諗 15 分鐘<br>2. 諗唔到先睇「諗法」，唔好直接抄答案<br>3. 自己打一次 Code，唔好 Copy & Paste<br>4. 做完再睇一次點解咁快 / 咁慢</div>
+
+<div class="card"><h2>第 1 題：Two Sum 兩數之和</h2><div class="meta"><span class="tag easy">Easy</span><span class="tag topic">Array + Dictionary</span><span class="tag time">面試必考 No.1</span></div>
+<div class="desc"><b>題目：</b>俾個 Array，例如 [2,7,11,15]，Target = 9。搵邊兩個數加埋等於 9，返返佢哋嘅位置。<br><b>答案：</b>[0,1]，因為 2 + 7 = 9</div>
+<h3>💡 諗法</h3><div class="desc">唔好用兩個 For Loop 慢慢試，太慢。用 Dictionary 記低「我見過咩數」，一邊行一邊搵「Target - 而家呢個數」有冇出現過。</div>
+<h3>Swift 答案</h3><pre><code>func twoSum(_ nums: [Int], _ target: Int) -&gt; [Int] {
+    var dict: [Int: Int] = [:] // 數值 : 位置
+
+    for (i, num) in nums.enumerated() {
+        let need = target - num
+        if let j = dict[need] {
+            return [j, i]
+        }
+        dict[num] = i
+    }
+    return []
+}</code></pre>
+<div class="key"><b>要記：</b>見到「搵兩個數」→ 諗 Dictionary。時間 O(n)，唔係 O(n²)。</div></div>
+
+<div class="card"><h2>第 2 題：Contains Duplicate 有冇重複</h2><div class="meta"><span class="tag easy">Easy</span><span class="tag topic">Set</span><span class="tag time">最易入門</span></div>
+<div class="desc"><b>題目：</b>[1,2,3,1] 有重複 → true，[1,2,3] 冇重複 → false</div>
+<h3>💡 諗法</h3><div class="desc">Set 唔可以有重複值。用 Set 記低見過嘅數，見到第二次即刻知有重複。</div>
+<h3>Swift 答案</h3><pre><code>func containsDuplicate(_ nums: [Int]) -&gt; Bool {
+    var seen = Set&lt;Int&gt;()
+    for num in nums {
+        if seen.contains(num) {
+            return true
+        }
+        seen.insert(num)
+    }
+    return false
+}</code></pre>
+<div class="key"><b>要記：</b>Set = 用嚟 check 有冇重複，最快最簡單。</div></div>
+
+<div class="card"><h2>第 3 題：Valid Anagram 有效字母異位詞</h2><div class="meta"><span class="tag easy">Easy</span><span class="tag topic">String + Dictionary</span></div>
+<div class="desc"><b>題目：</b>"anagram" 同 "nagaram" 係咪由同一堆字母組成？係 → true</div>
+<h3>💡 諗法</h3><div class="desc">數每個字母出現幾多次，兩個字嘅計數一樣就係 Anagram。</div>
+<h3>Swift 答案</h3><pre><code>func isAnagram(_ s: String, _ t: String) -&gt; Bool {
+    if s.count != t.count { return false }
+    var count: [Character: Int] = [:]
+    for ch in s { count[ch, default: 0] += 1 }
+    for ch in t {
+        count[ch, default: 0] -= 1
+        if count[ch]! &lt; 0 { return false }
+    }
+    return true
+}</code></pre></div>
+
+<div class="card"><h2>第 4 題：Valid Parentheses 有效括號</h2><div class="meta"><span class="tag easy">Easy</span><span class="tag topic">Stack</span><span class="tag time">面試超常見</span></div>
+<div class="desc"><b>題目：</b>"()[]{}" → true，"([)]" → false，"(((" → false</div>
+<h3>💡 諗法</h3><div class="desc">用 Stack（疊）。見到左括號就推入去，見到右括號就睇下頂係咪對應嘅左括號，唔係就錯。</div>
+<h3>Swift 答案</h3><pre><code>func isValid(_ s: String) -&gt; Bool {
+    var stack: [Character] = []
+    let pairs: [Character: Character] = [")": "(", "]": "[", "}": "{"]
+    for ch in s {
+        if "([{".contains(ch) {
+            stack.append(ch)
+        } else {
+            if stack.isEmpty || stack.removeLast() != pairs[ch] {
+                return false
+            }
+        }
+    }
+    return stack.isEmpty
+}</code></pre>
+<div class="key"><b>要記：</b>見到「括號配對」→ 諗 Stack。</div></div>
+
+<div class="card"><h2>第 5 題：Palindrome Number 回文數字</h2><div class="meta"><span class="tag easy">Easy</span><span class="tag topic">數學 + String</span></div>
+<div class="desc"><b>題目：</b>121 正讀倒讀都一樣 → true，-121 → false，10 → false</div>
+<h3>💡 諗法</h3><div class="desc">新手版最簡單：轉做 String 再反轉嚟比較。熟咗之後先學唔轉 String 嘅數學版。</div>
+<h3>Swift 答案</h3><pre><code>func isPalindrome(_ x: Int) -&gt; Bool {
+    if x &lt; 0 { return false }
+    let s = String(x)
+    return s == String(s.reversed())
+}</code></pre></div>
+
+<div class="card"><h2>第 6 題：Reverse String 反轉字串</h2><div class="meta"><span class="tag easy">Easy</span><span class="tag topic">Two Pointers</span></div>
+<div class="desc"><b>題目：</b>["h","e","l","l","o"] 變做 ["o","l","l","e","h"]，要喺原地改，唔可以開新 Array</div>
+<h3>💡 諗法</h3><div class="desc">雙指針：一個指住頭，一個指住尾，兩個交換，再向中間行，直至相遇。</div>
+<h3>Swift 答案</h3><pre><code>func reverseString(_ s: inout [Character]) {
+    var left = 0
+    var right = s.count - 1
+    while left &lt; right {
+        s.swapAt(left, right)
+        left += 1
+        right -= 1
+    }
+}</code></pre>
+<div class="key"><b>要記：</b>Two Pointers = 一頭一尾向中間行，好多題都用呢招。</div></div>
+
+<div class="card"><h2>第 7 題：Best Time to Buy and Sell Stock 買賣股票最佳時機</h2><div class="meta"><span class="tag easy">Easy</span><span class="tag topic">Array + 貪心</span><span class="tag time">面試必考</span></div>
+<div class="desc"><b>題目：</b>股價 [7,1,5,3,6,4]，最低買、最高賣，最多賺幾多？答案：5（1蚊買，6蚊賣）</div>
+<h3>💡 諗法</h3><div class="desc">一路行，一路記低「到而家為止見過嘅最低價」，同時計「如果而家賣賺幾多」，keep 住最大嗰個。</div>
+<h3>Swift 答案</h3><pre><code>func maxProfit(_ prices: [Int]) -&gt; Int {
+    var minPrice = prices[0]
+    var best = 0
+    for price in prices {
+        minPrice = min(minPrice, price)
+        best = max(best, price - minPrice)
+    }
+    return best
+}</code></pre></div>
+
+<div class="card"><h2>第 8 題：Single Number 只出現一次的數字</h2><div class="meta"><span class="tag easy">Easy</span><span class="tag topic">XOR / Dictionary</span></div>
+<div class="desc"><b>題目：</b>[2,2,1] → 1，[4,1,2,1,2] → 4。其他數都出現兩次，得一個出現一次。</div>
+<h3>💡 諗法</h3><div class="desc">新手用 Dictionary 數次數就得。進階會用 XOR：相同嘅數 XOR 會變 0，最後淨低就係答案。</div>
+<h3>Swift 答案（新手版）</h3><pre><code>func singleNumber(_ nums: [Int]) -&gt; Int {
+    var count: [Int: Int] = [:]
+    for n in nums { count[n, default: 0] += 1 }
+    for (num, c) in count {
+        if c == 1 { return num }
+    }
+    return 0
+}
+
+// 進階版：一行搞掂
+// return nums.reduce(0, ^)</code></pre></div>
+
+<div class="card"><h2>第 9 題：Climbing Stairs 爬樓梯</h2><div class="meta"><span class="tag easy">Easy</span><span class="tag topic">DP 動態規劃入門</span></div>
+<div class="desc"><b>題目：</b>每次可以行 1 級或者 2 級，爬 n 級有幾多種行法？n=3 → 3 種</div>
+<h3>💡 諗法</h3><div class="desc">去到第 n 級，一定係由 n-1 級行 1 級上嚟，或者由 n-2 級行 2 級上嚟。所以：f(n) = f(n-1) + f(n-2)，同 Fibonacci 一樣。</div>
+<h3>Swift 答案</h3><pre><code>func climbStairs(_ n: Int) -&gt; Int {
+    if n &lt;= 2 { return n }
+    var a = 1, b = 2
+    for _ in 3...n {
+        let temp = a + b
+        a = b
+        b = temp
+    }
+    return b
+}</code></pre></div>
+
+<div class="card"><h2>第 10 題：Merge Two Sorted Lists 合併兩個有序鏈表</h2><div class="meta"><span class="tag easy">Easy</span><span class="tag topic">Linked List</span><span class="tag time">面試常考</span></div>
+<div class="desc"><b>題目：</b>[1,2,4] 同 [1,3,4] 合併做 [1,1,2,3,4,4]</div>
+<h3>💡 諗法</h3><div class="desc">兩個指針各指住一個 List 嘅頭，邊個細就攞邊個，攞完行前一步，一路合併到尾。</div>
+<h3>Swift 答案</h3><pre><code>public class ListNode {
+    public var val: Int
+    public var next: ListNode?
+    public init(_ val: Int = 0, _ next: ListNode? = nil) {
+        self.val = val; self.next = next
+    }
+}
+
+func mergeTwoLists(_ l1: ListNode?, _ l2: ListNode?) -&gt; ListNode? {
+    let dummy = ListNode(0)
+    var cur: ListNode? = dummy
+    var a = l1, b = l2
+
+    while a != nil &amp;&amp; b != nil {
+        if a!.val &lt; b!.val {
+            cur?.next = a; a = a?.next
+        } else {
+            cur?.next = b; b = b?.next
+        }
+        cur = cur?.next
+    }
+    cur?.next = a ?? b
+    return dummy.next
+}</code></pre></div>
+
+<div class="tip"><b>做完 10 題，你識咗咩？</b><br>
+✅ Dictionary / Set → Two Sum、Contains Duplicate<br>
+✅ Stack → Valid Parentheses<br>
+✅ Two Pointers → Reverse String<br>
+✅ DP 入門 → Climbing Stairs<br>
+✅ Linked List → Merge Two Lists<br><br>
+呢 5 樣就係面試 80% Easy / Medium 題嘅基礎。下一步可以練 Medium：3Sum、Longest Substring、Binary Tree 遍歷。</div>
+
+<p style="text-align:center;color:#888;font-size:13px">LeetCode 10 題 Swift 新手版 · 可打印 A4</p>
+</div></body></html>

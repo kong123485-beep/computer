@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swift 寫 App 常用語法</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f6f8fa;color:#1a1a1a;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;padding:14px}
+.wrap{max-width:900px;margin:auto} h1{font-size:28px;margin:6px 0 4px} .sub{color:#666;font-size:15px;margin-bottom:14px}
+.card{background:#fff;border:1px solid #e5e8ec;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.card h2{font-size:20px;margin:0 0 6px;color:#0b5cff} .desc{font-size:15px;color:#444;margin-bottom:10px;line-height:1.6}
+pre{background:#f1f4f8;border-radius:12px;padding:12px;overflow-x:auto;font-size:14.5px;line-height:1.6;margin:0;white-space:pre-wrap;word-break:break-word}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace} .tag{display:inline-block;background:#eef4ff;color:#0b5cff;border-radius:999px;padding:3px 10px;font-size:13px;margin:2px 4px 2px 0}
+.tip{background:#fff8e1;border:1px solid #ffe29a;border-radius:12px;padding:12px;font-size:15px;line-height:1.6}
+@media print{body{background:#fff;padding:0} .card{box-shadow:none;break-inside:avoid}}
+</style></head><body><div class="wrap">
+<h1>🍎 Swift 寫 App 常用語法</h1>
+<div class="sub">寫 iOS App 必用 · SwiftUI 版 · 大字易記</div>
+
+<div class="card"><h2>1. 變數 / 常數</h2><div class="desc">var 可以改，let 唔可以改。寫 App 盡量用 let。</div><pre><code>var name = "Dee"  // 可以改
+let age = 20      // 唔可以改
+
+var count = 0
+count += 1</code></pre></div>
+
+<div class="card"><h2>2. 印嘢 / 字串插值</h2><pre><code>print("Hello, \(name)")
+print("你按咗 \(count) 次")</code></pre></div>
+
+<div class="card"><h2>3. If 判斷</h2><pre><code>if age >= 18 {
+    print("成年人")
+} else {
+    print("未成年")
+}</code></pre></div>
+
+<div class="card"><h2>4. For Loop</h2><pre><code>for i in 1...5 {
+    print(i)
+}
+
+for word in ["学校", "先生"] {
+    print(word)
+}</code></pre></div>
+
+<div class="card"><h2>5. Function</h2><pre><code>func greet(name: String) -> String {
+    return "Hello, \(name)"
+}
+print(greet(name: "Dee"))</code></pre></div>
+
+<div class="card"><h2>6. Array / Dictionary</h2><pre><code>var fruits = ["apple", "banana"]
+fruits.append("orange")
+
+var scores = ["Dee": 90]
+print(scores["Dee"]!)</code></pre></div>
+
+<div class="card"><h2>7. Optional - 最易錯</h2><div class="desc">有 ? 即係可能冇值，一定要拆開先用。</div><pre><code>var nickname: String? = nil
+
+// 方法 1: if let
+if let nick = nickname {
+    print(nick)
+}
+
+// 方法 2: 預設值，最常用
+print(nickname ?? "冇名")</code></pre></div>
+
+<div class="card"><h2>8. Struct - 單字卡模型</h2><pre><code>struct Word: Identifiable {
+    let id = UUID()
+    let japanese: String
+    let furigana: String
+    let chinese: String
+    let level: String
+}
+
+let w1 = Word(japanese: "学校",
+  furigana: "がっこう",
+  chinese: "學校", level: "N5")</code></pre></div>
+
+<div class="card"><h2>9. SwiftUI 排版 3 寶</h2><pre><code>VStack { Text("直排") }  // 上下排
+HStack { Text("橫排") }  // 左右排
+ZStack { Text("疊起") }  // 疊埋一齊</code></pre></div>
+
+<div class="card"><h2>10. @State - 畫面會變就要用佢</h2><div class="desc">count 一變，畫面自動更新。唔用 @State，撳掣都唔會變。</div><pre><code>@State var count = 0
+
+Text("你按咗 \(count) 次")
+Button("按我") {
+    count += 1
+}</code></pre></div>
+
+<div class="card"><h2>11. Text / Button / TextField</h2><pre><code>Text("JLPT 單字卡")
+    .font(.largeTitle)
+    .bold()
+
+Button("下一張") {
+    // 做嘢
+}
+.buttonStyle(.borderedProminent)
+
+@State var name = ""
+TextField("輸入名", text: $name)</code></pre></div>
+
+<div class="card"><h2>12. List + Navigation</h2><pre><code>NavigationStack {
+    List {
+        NavigationLink("去 N3") {
+            Text("呢度係 N3 頁")
+        }
+    }
+    .navigationTitle("JLPT")
+}</code></pre></div>
+
+<div class="card"><h2>13. TabView - 底部選單</h2><pre><code>TabView {
+    ContentView()
+        .tabItem { Label("主頁", systemImage: "house") }
+    Text("設定")
+        .tabItem { Label("設定", systemImage: "gear") }
+}</code></pre></div>
+
+<div class="card"><h2>14. Picker + ProgressView</h2><pre><code>@State var level = "N5"
+
+Picker("Level", selection: $level) {
+    Text("N5").tag("N5")
+    Text("N4").tag("N4")
+    Text("N3").tag("N3")
+}
+.pickerStyle(.segmented)
+
+ProgressView(value: 0.6)</code></pre></div>
+
+<div class="card"><h2>15. Alert 彈出提示</h2><pre><code>@State var showAlert = false
+
+Button("完成") { showAlert = true }
+    .alert("完成！", isPresented: $showAlert) {
+        Button("OK") {}
+    }</code></pre></div>
+
+<div class="tip"><b>記口訣：</b><br>
+想畫面變 → 用 <b>@State</b><br>
+想排版 → 用 <b>VStack / HStack / List</b><br>
+想跳頁 → 用 <b>NavigationStack + NavigationLink</b><br>
+想底部選單 → 用 <b>TabView</b></div>
+
+<p style="text-align:center;color:#888;font-size:13px">Swift 寫 App 常用語法 · 可打印 A4</p>
+</div></body></html>
