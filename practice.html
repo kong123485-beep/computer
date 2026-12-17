@@ -1,0 +1,169 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant-HK"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>React 練習題 · 跟住打</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;background:#fffaf0;color:#222;line-height:1.65;font-size:18px}
+header{position:sticky;top:0;background:#fffaf0;padding:14px 16px;border-bottom:3px solid #61dafb;z-index:10}h1{margin:0;font-size:25px}.sub{color:#666;font-size:15px}
+main{max-width:900px;margin:auto;padding:16px}.card{background:#fff;border:2px solid #cdeffd;border-radius:14px;padding:16px;margin:16px 0}
+.lv{display:inline-block;background:#e0f7ff;border:1px solid #61dafb;color:#0369a1;padding:2px 10px;border-radius:999px;font-size:14px;font-weight:700}
+h2{margin:8px 0;font-size:21px}pre{background:#f0fbff;border:1px solid #cdeffd;border-radius:10px;padding:12px;overflow:auto;font-size:15px;white-space:pre-wrap;word-break:break-all}
+button{background:#0ea5e9;color:#fff;border:none;padding:9px 16px;border-radius:999px;cursor:pointer;font-size:16px;margin:4px 4px 4px 0}
+button.ghost{background:#fff;color:#0369a1;border:2px solid #61dafb}
+.ans{display:none}.goal{background:#fff8e1;border-left:5px solid #f2a900;padding:10px 12px;border-radius:8px}
+label.done{display:flex;gap:10px;align-items:center;font-weight:700;margin-top:12px}input[type=checkbox]{width:24px;height:24px}
+#barWrap{background:#e5e7eb;border-radius:999px;height:22px;overflow:hidden}#bar{background:#22c55e;height:100%;width:0;transition:.3s}
+@media print{header{position:static}button{display:none}.ans{display:block}}
+</style></head><body>
+<header><h1>⚛️ React 練習題 · 跟住打</h1><div class="sub">先自己打，卡住先撳「睇答案」· 打完剔 ✅，進度會記住 · 建議用 Next.js project 練：npm run dev</div></header>
+<main>
+<div class="card"><b>進度</b><div id="barWrap"><div id="bar"></div></div><p id="prog"></p>
+<p>未有 project？先打：</p><pre>npx create-next-app@latest my-app
+cd my-app
+npm run dev</pre><p>開 <b>http://localhost:3000</b>，練習多數改 <code>app/page.tsx</code> 就得。</p></div>
+<div id="list"></div>
+<div class="card"><h2>🎉 打晒 10 題之後</h2><p>你已經識：Component、Props、useState、表單、清單 map、條件顯示、Fetch 拎資料。下一步就係將第 9、10 題合併，整一個「待辦清單 + 拎 API 資料」嘅小 App。</p></div>
+</main>
+<script>
+const ex=[
+["第 1 題 · Hello","入門","喺畫面顯示大標題「你好，React！」同段落「我開始學 React 喇」。",`export default function Home() {
+  return (
+    <main>
+      <h1>你好，React！</h1>
+      <p>我開始學 React 喇</p>
+    </main>
+  );
+}`,"JSX 入面最外層要得一個標籤包住，呢度用 <main>。"],
+["第 2 題 · 變數顯示","入門","用變數 name = \"Dee\"、age = 20，顯示「我係 Dee，今年 20 歲」。唔好直接打死喺 HTML。",`export default function Home() {
+  const name = "Dee";
+  const age = 20;
+  return <p>我係 {name}，今年 {age} 歲</p>;
+}`,"{ } 入面放 JavaScript，PHP 嘅 echo $name 喺 React 就係 {name}。"],
+["第 3 題 · Props 傳資料","入門","整一個 Greeting component，收到 name 就顯示「你好，XXX！」。用兩次，一次 Dee，一次阿明。",`function Greeting({ name }: { name: string }) {
+  return <p>你好，{name}！</p>;
+}
+export default function Home() {
+  return (
+    <main>
+      <Greeting name="Dee" />
+      <Greeting name="阿明" />
+    </main>
+  );
+}`,"Props 即係俾 component 嘅參數，似 PHP function hi($name)。"],
+["第 4 題 · 計數器 useState","⭐ 核心","一個掣，撳一次數字加 1。再加多個掣減 1，同一個掣歸零。",`"use client";
+import { useState } from "react";
+export default function Home() {
+  const [count, setCount] = useState(0);
+  return (
+    <main>
+      <h1>{count}</h1>
+      <button onClick={() => setCount(count + 1)}>+1</button>
+      <button onClick={() => setCount(count - 1)}>-1</button>
+      <button onClick={() => setCount(0)}>歸零</button>
+    </main>
+  );
+}`,"記住三樣：檔案頂 \"use client\"、import useState、改值要用 setCount。"],
+["第 5 題 · 開關掣","⭐ 核心","一個掣撳落去顯示「燈開咗 💡」，再撳變「燈熄咗 🌑」，掣嘅字都跟住變。",`"use client";
+import { useState } from "react";
+export default function Home() {
+  const [on, setOn] = useState(false);
+  return (
+    <main>
+      <p>{on ? "燈開咗 💡" : "燈熄咗 🌑"}</p>
+      <button onClick={() => setOn(!on)}>{on ? "熄燈" : "開燈"}</button>
+    </main>
+  );
+}`,"!on 即係反轉 true/false。條件顯示用 ? : ，似 PHP 嘅三元運算。"],
+["第 6 題 · 輸入框即時顯示","⭐ 核心","打字入輸入框，下面即刻顯示「你打緊：XXX」。打超過 10 個字就顯示紅字警告。",`"use client";
+import { useState } from "react";
+export default function Home() {
+  const [text, setText] = useState("");
+  return (
+    <main>
+      <input value={text} onChange={(e) => setText(e.target.value)} placeholder="打啲嘢" />
+      <p>你打緊：{text}</p>
+      {text.length > 10 && <p style={{ color: "red" }}>太長喇！</p>}
+    </main>
+  );
+}`,"value + onChange 一齊用，輸入框先受 React 控制。"],
+["第 7 題 · 清單 map","⭐ 核心","用陣列 [\"蘋果\",\"橙\",\"蕉\"] 顯示成清單，每項前面加 🍎。",`export default function Home() {
+  const fruits = ["蘋果", "橙", "蕉"];
+  return (
+    <ul>
+      {fruits.map((f) => (
+        <li key={f}>🍎 {f}</li>
+      ))}
+    </ul>
+  );
+}`,"map 即係 PHP 嘅 foreach。記得每項加 key，唔加會出警告。"],
+["第 8 題 · 物件清單 + 篩選","進階","有 3 個學生 {id,name,score}，只顯示合格（score >= 60）嘅，格式「Dee：85 分 ✅」。",`export default function Home() {
+  const students = [
+    { id: 1, name: "Dee", score: 85 },
+    { id: 2, name: "阿明", score: 45 },
+    { id: 3, name: "小芬", score: 72 },
+  ];
+  return (
+    <ul>
+      {students.filter((s) => s.score >= 60).map((s) => (
+        <li key={s.id}>{s.name}：{s.score} 分 ✅</li>
+      ))}
+    </ul>
+  );
+}`,"filter 先篩走唔合格，再 map 出嚟。"],
+["第 9 題 · 待辦清單 Todo","進階 ⭐","輸入框 + 新增掣，撳新增就加落清單；每項有刪除掣，撳咗就冇咗。",`"use client";
+import { useState } from "react";
+export default function Home() {
+  const [text, setText] = useState("");
+  const [todos, setTodos] = useState<string[]>([]);
+  function add() {
+    if (text.trim() === "") return;
+    setTodos([...todos, text]);
+    setText("");
+  }
+  return (
+    <main>
+      <input value={text} onChange={(e) => setText(e.target.value)} placeholder="做咩好？" />
+      <button onClick={add}>新增</button>
+      <ul>
+        {todos.map((t, i) => (
+          <li key={i}>{t} <button onClick={() => setTodos(todos.filter((_, j) => j !== i))}>刪除</button></li>
+        ))}
+      </ul>
+    </main>
+  );
+}`,"[...todos, text] 即係複製舊陣列再加新項，唔好直接 push。"],
+["第 10 題 · Fetch 拎資料","進階 ⭐","開頁嗰陣 fetch https://jsonplaceholder.typicode.com/users ，顯示頭 5 個用戶嘅 name 同 email。未拎到之前顯示「載入中…」。",`"use client";
+import { useState, useEffect } from "react";
+type User = { id: number; name: string; email: string };
+export default function Home() {
+  const [users, setUsers] = useState<User[]>([]);
+  useEffect(() => {
+    fetch("https://jsonplaceholder.typicode.com/users")
+      .then((r) => r.json())
+      .then((data) => setUsers(data.slice(0, 5)));
+  }, []);
+  if (users.length === 0) return <p>載入中…</p>;
+  return (
+    <ul>
+      {users.map((u) => (
+        <li key={u.id}>{u.name} / {u.email}</li>
+      ))}
+    </ul>
+  );
+}`,"useEffect + [] = 開頁行一次。呢個就係你識嘅 AJAX，只係拎完用 setUsers 更新畫面。"]
+];
+const list=document.getElementById('list');
+ex.forEach((e,i)=>{
+ const d=document.createElement('div');d.className='card';
+ d.innerHTML=`<span class="lv">${e[1]}</span><h2>${e[0]}</h2><div class="goal">🎯 目標：${e[2]}</div>
+ <button onclick="toggleAns(this)">👀 睇答案</button><button class="ghost" onclick="cp(this)">Copy 答案</button>
+ <div class="ans"><pre></pre><p>💡 ${e[4]}</p></div>
+ <label class="done"><input type="checkbox" data-i="${i}" onchange="save()"> 打完呢題 ✅</label>`;
+ d.querySelector('pre').textContent=e[3]; list.appendChild(d);
+});
+function toggleAns(b){let a=b.parentElement.querySelector('.ans');let open=a.style.display==='block';a.style.display=open?'none':'block';b.textContent=open?'👀 睇答案':'🙈 收埋答案'}
+function cp(b){navigator.clipboard.writeText(b.parentElement.querySelector('pre').innerText);b.textContent='已複製 ✓';setTimeout(()=>b.textContent='Copy 答案',1200)}
+function save(){let a=[...document.querySelectorAll('input[type=checkbox]')].map(c=>c.checked);localStorage.setItem('reactPractice',JSON.stringify(a));upd()}
+function upd(){let a=[...document.querySelectorAll('input[type=checkbox]')];let n=a.filter(c=>c.checked).length;document.getElementById('bar').style.width=(n/a.length*100)+'%';document.getElementById('prog').textContent=`完成 ${n} / ${a.length} 題`+(n===a.length?' 🎉 全部打晒！':'')}
+try{let a=JSON.parse(localStorage.getItem('reactPractice')||'[]');document.querySelectorAll('input[type=checkbox]').forEach((c,i)=>c.checked=!!a[i])}catch(e){}
+upd();
+</script></body></html>
