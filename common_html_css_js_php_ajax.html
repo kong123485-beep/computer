@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-HK"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>常用 HTML CSS JavaScript PHP AJAX MySQL 速查表</title>
+<title>常用 HTML CSS JavaScript PHP AJAX MySQL React Next.js 速查表</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;background:#fffaf0;color:#222;line-height:1.6;font-size:18px}
 header{position:sticky;top:0;background:#fffaf0;padding:14px 16px;border-bottom:3px solid #ff9f43;z-index:10}
@@ -19,10 +19,10 @@ table{width:100%;border-collapse:collapse;margin:8px 0} th,td{border:1px solid #
 @media print{header{position:static} nav,input,.copy{display:none} body{font-size:16px}}
 </style></head>
 <body>
-<header><h1>常用 HTML / CSS / JavaScript / PHP / AJAX / MySQL 速查表</h1><div class="sub">一頁睇晒 · 撳上面掣跳去邊部分 · 撳 Copy 複製 code · 全部 offline 睇到</div>
-<nav><a href="#html">HTML</a><a href="#css">CSS</a><a href="#js">JavaScript</a><a href="#php">PHP</a><a href="#ajax">AJAX / Fetch</a><a href="#mysql">MySQL</a><a href="#combo">綜合例子</a></nav></header>
+<header><h1>常用 HTML / CSS / JavaScript / PHP / AJAX / MySQL / React / Next.js 速查表</h1><div class="sub">一頁睇晒 · 撳上面掣跳去邊部分 · 撳 Copy 複製 code · 全部 offline 睇到</div>
+<nav><a href="#html">HTML</a><a href="#css">CSS</a><a href="#js">JavaScript</a><a href="#php">PHP</a><a href="#ajax">AJAX / Fetch</a><a href="#mysql">MySQL</a><a href="#combo">綜合例子</a><a href="#react">React / Next.js</a></nav></header>
 <main>
-<input id="q" placeholder="🔍 搜尋例如：flex / fetch / $_POST / PDO / SELECT …" oninput="f()">
+<input id="q" placeholder="🔍 搜尋例如：flex / fetch / $_POST / onclick …" oninput="f()">
 <div id="all">
 
 <section id="html"><h2>1. HTML 常用</h2>
@@ -187,90 +187,23 @@ xhr.onload = function(){ console.log(this.responseText); };
 xhr.send();</pre></div>
 </section>
 
-
-<section id="mysql"><h2>6. MySQL 常用 — 用 PHP + PDO 最安全</h2>
-<div class="card"><h3>概念一句記</h3><p>HTML 表單 → JS Fetch → PHP → <b>PDO</b> 問 MySQL → MySQL 答返資料 → PHP 用 <code>json_encode</code> 俾返 JS。記住：<b>唔好直接將變數放入 SQL</b>，一定要用 <code>?</code> + <code>execute()</code>，先防到 SQL Injection。</p>
-<table><tr><th>做咩</th><th>SQL 關鍵字</th></tr><tr><td>拎資料</td><td>SELECT</td></tr><tr><td>新增</td><td>INSERT INTO</td></tr><tr><td>改資料</td><td>UPDATE … SET … WHERE</td></tr><tr><td>刪除</td><td>DELETE FROM … WHERE</td></tr><tr><td>開表 / 改表</td><td>CREATE TABLE / ALTER TABLE</td></tr></table></div>
-
-<div class="card"><h3>① 開 Database + 開表（phpMyAdmin / MySQL 入面跑一次就得）</h3><button class="copy" onclick="cp(this)">Copy</button><pre>CREATE DATABASE mydb CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+<section id="mysql"><h2>6. MySQL 常用 — PHP + PDO</h2>
+<div class="card"><h3>開 Database + 開表</h3><pre>CREATE DATABASE mydb CHARACTER SET utf8mb4;
 USE mydb;
-
-CREATE TABLE users (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  name VARCHAR(50) NOT NULL,
-  email VARCHAR(100) UNIQUE,
-  age INT,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);</pre><p>💡 <code>utf8mb4</code> = 中文 + emoji 都唔會亂碼。 <code>AUTO_INCREMENT</code> = id 自動加 1。</p></div>
-
-<div class="card"><h3>② PHP 連 MySQL — db.php（成個 project 共用呢個檔案）</h3><button class="copy" onclick="cp(this)">Copy</button><pre>&lt;?php
-// db.php — 其他 PHP 檔案 include 佢就連到
-$host = "localhost";
-$db   = "mydb";
-$user = "root";
-$pass = ""; // XAMPP 預設冇密碼，正式 server 一定要改
-
-try {
-  $pdo = new PDO("mysql:host=$host;dbname=$db;charset=utf8mb4", $user, $pass);
-  $pdo-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-} catch(PDOException $e) {
-  die("連唔到資料庫：" . $e-&gt;getMessage());
-}
-?&gt;</pre>
-<p>用 <code>include "db.php";</code> 之後，個 <code>$pdo</code> 就可以直接用。</p></div>
-
-<div class="card"><h3>③ SELECT 拎資料</h3><pre>include "db.php";
-
-// 拎全部
-$stmt = $pdo-&gt;query("SELECT * FROM users ORDER BY id DESC");
-$users = $stmt-&gt;fetchAll(PDO::FETCH_ASSOC);
-foreach($users as $u){ echo $u["name"] . " / " . $u["email"] . "&lt;br&gt;"; }
-
-// 有條件拎 — 一定要用 ? + execute，唔好串字串！
-$stmt = $pdo-&gt;prepare("SELECT * FROM users WHERE id = ?");
-$stmt-&gt;execute([$_GET["id"] ?? 0]);
-$user = $stmt-&gt;fetch(PDO::FETCH_ASSOC); // 得一筆
-
-// 搜尋（LIKE）
-$stmt = $pdo-&gt;prepare("SELECT * FROM users WHERE name LIKE ?");
-$stmt-&gt;execute(["%" . $keyword . "%"]);
-$list = $stmt-&gt;fetchAll(PDO::FETCH_ASSOC);</pre></div>
-
-<div class="card"><h3>④ INSERT 新增</h3><button class="copy" onclick="cp(this)">Copy</button><pre>include "db.php";
-$stmt = $pdo-&gt;prepare("INSERT INTO users (name, email, age) VALUES (?, ?, ?)");
-$stmt-&gt;execute([$name, $email, $age]);
-
-echo "新 ID 係：" . $pdo-&gt;lastInsertId();</pre></div>
-
-<div class="card"><h3>⑤ UPDATE 改 + DELETE 刪</h3><pre>// 改 — 記住一定要有 WHERE，冇 WHERE 會改晒成個表！
-$stmt = $pdo-&gt;prepare("UPDATE users SET name = ?, age = ? WHERE id = ?");
-$stmt-&gt;execute([$name, $age, $id]);
-
-// 刪
-$stmt = $pdo-&gt;prepare("DELETE FROM users WHERE id = ?");
-$stmt-&gt;execute([$id]);
-echo "刪咗 " . $stmt-&gt;rowCount() . " 筆";</pre></div>
-
-<div class="card"><h3>⑥ 常用 SELECT 句式速查</h3><pre>SELECT * FROM users;                          // 全部
-SELECT name, email FROM users;                // 淨係拎兩欄
-SELECT * FROM users WHERE age &gt;= 18;          // 條件
-SELECT * FROM users ORDER BY age DESC LIMIT 10; // 最年長 10 個
-SELECT COUNT(*) AS total FROM users;           // 數有幾多筆
-SELECT * FROM users WHERE email IS NULL;       // 冇填 email 嘅
-SELECT * FROM users WHERE age BETWEEN 18 AND 30;</pre></div>
-
-<div class="card"><h3>⑦ 俾 AJAX 用：PHP 拎完 MySQL → 回 JSON</h3><pre>&lt;?php
-// api_users.php
-include "db.php";
-header("Content-Type: application/json");
-$stmt = $pdo-&gt;query("SELECT id, name, email FROM users ORDER BY id DESC");
-echo json_encode($stmt-&gt;fetchAll(PDO::FETCH_ASSOC));
-?&gt;</pre><pre>// JS 果邊
-fetch("api_users.php").then(r =&gt; r.json()).then(list =&gt; {
-  list.forEach(u =&gt; console.log(u.name, u.email));
-});</pre></div>
-
-<div class="card"><h3>⚠️ MySQL 常見出錯</h3><table><tr><th>問題</th><th>多數係咩事</th></tr><tr><td>連唔到資料庫</td><td>XAMPP 嘅 MySQL 未 Start / database 名打錯 / 密碼錯</td></tr><tr><td>中文變亂碼 / ???</td><td>Database + Table + PDO 三個位都要 utf8mb4，HTML 都要有 &lt;meta charset="UTF-8"&gt;</td></tr><tr><td>UPDATE 改晒成個表</td><td>唔記得寫 WHERE</td></tr><tr><td>INSERT 話 Duplicate</td><td>email 設咗 UNIQUE，重複咗</td></tr><tr><td>prepare 報錯</td><td>SQL 句式打錯字 / 表名 / 欄名唔啱，喺 phpMyAdmin 試咗先再貼返入 PHP</td></tr><tr><td>收唔到 $_POST</td><td>Fetch 送 JSON 嗰陣，PHP 要用 json_decode(file_get_contents("php://input"), true) 收，唔係 $_POST</td></tr></table></div>
+CREATE TABLE users (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(50) NOT NULL, email VARCHAR(100) UNIQUE, age INT, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);</pre></div>
+<div class="card"><h3>db.php 連接</h3><pre>&lt;?php
+try{ $pdo=new PDO("mysql:host=localhost;dbname=mydb;charset=utf8mb4","root",""); $pdo-&gt;setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION); }
+catch(PDOException $e){ die("連唔到：".$e-&gt;getMessage()); }
+?&gt;</pre></div>
+<div class="card"><h3>SELECT / INSERT / UPDATE / DELETE</h3><p>一定要用 <code>?</code> + <code>execute()</code>，防 SQL Injection。</p><pre>include "db.php";
+$stmt=$pdo-&gt;prepare("SELECT * FROM users WHERE id=?"); $stmt-&gt;execute([$id]); $user=$stmt-&gt;fetch(PDO::FETCH_ASSOC);
+$stmt=$pdo-&gt;query("SELECT * FROM users ORDER BY id DESC"); $list=$stmt-&gt;fetchAll(PDO::FETCH_ASSOC);
+$stmt=$pdo-&gt;prepare("INSERT INTO users (name,email,age) VALUES (?,?,?)"); $stmt-&gt;execute([$name,$email,$age]); echo $pdo-&gt;lastInsertId();
+$stmt=$pdo-&gt;prepare("UPDATE users SET name=? WHERE id=?"); $stmt-&gt;execute([$name,$id]); // 記得 WHERE！
+$stmt=$pdo-&gt;prepare("DELETE FROM users WHERE id=?"); $stmt-&gt;execute([$id]);</pre></div>
+<div class="card"><h3>AJAX + MySQL</h3><pre>&lt;?php include "db.php"; header("Content-Type: application/json");
+echo json_encode($pdo-&gt;query("SELECT id,name,email FROM users ORDER BY id DESC")-&gt;fetchAll(PDO::FETCH_ASSOC)); ?&gt;</pre><pre>fetch("api_users.php").then(r=&gt;r.json()).then(list=&gt;list.forEach(u=&gt;console.log(u.name)))</pre></div>
+<div class="card"><h3>⚠️ 常見出錯</h3><table><tr><th>問題</th><th>原因</th></tr><tr><td>連唔到</td><td>MySQL 未 Start / db名密碼錯</td></tr><tr><td>中文亂碼</td><td>三處都要 utf8mb4</td></tr><tr><td>改晒成個表</td><td>唔記得 WHERE</td></tr><tr><td>Duplicate</td><td>UNIQUE 欄重複</td></tr></table></div>
 </section>
 <section id="combo"><h2>7. 綜合例子：撳掣 → AJAX → PHP → 返嚟改畫面</h2>
 <div class="card"><h3>① HTML + JS（index.html）</h3><pre>&lt;input id="name" placeholder="輸入名"&gt;
@@ -291,17 +224,104 @@ $name = htmlspecialchars(trim($_POST["name"] ?? ""));
 if($name === ""){ echo json_encode(["msg"=&gt;"唔好留空！"]); exit; }
 echo json_encode(["msg"=&gt;"你好，" . $name . "！收到喇"]);
 ?&gt;</pre></div>
-
-<div class="card"><h3>③ PHP + MySQL（save.php）— 收到就存入資料庫</h3><pre>&lt;?php
-include "db.php";
-header("Content-Type: application/json");
-$name = htmlspecialchars(trim($_POST["name"] ?? ""));
-if($name === ""){ echo json_encode(["msg"=&gt;"唔好留空！"]); exit; }
-$stmt = $pdo-&gt;prepare("INSERT INTO users (name) VALUES (?)");
-$stmt-&gt;execute([$name]);
-echo json_encode(["msg"=&gt;"你好，" . $name . "！已經存入資料庫，ID 係 " . $pdo-&gt;lastInsertId()]);
-?&gt;</pre></div>
 <div class="card"><h3>⚠️ 常見出錯速查</h3><table><tr><th>問題</th><th>多數係咩事</th></tr><tr><td>PHP 收唔到資料</td><td>input 冇寫 name / method 錯咗 GET vs POST</td></tr><tr><td>Fetch 報錯 / 空白</td><td>要用 http://localhost 開，唔好直接雙擊 .html；睇 Console (F12)</td></tr><tr><td>header 跳頁失靈</td><td>header 前面有 echo / 空格 / BOM</td></tr><tr><td>中文亂碼</td><td>記得 &lt;meta charset="UTF-8"&gt; + PHP 檔案存做 UTF-8</td></tr><tr><td>CSS 唔生效</td><td>link 路徑錯 / 瀏覽器 cache，撳 Ctrl+F5 硬 refresh</td></tr></table></div>
+</section>
+
+<section id="react"><h2>8. React / Next.js / TypeScript / Tailwind 常用</h2>
+<div class="card"><h3>概念一句記</h3><p>React = 用 JavaScript 砌畫面，一舊舊 <b>component</b> 重用。Next.js = React 之上包埋跳頁、後端 API、SEO。TypeScript = JavaScript + 型別檢查。Tailwind = 喺 class 度直接寫 CSS。</p></div>
+
+<div class="card"><h3>① 開新 project（Next.js）</h3><button class="copy" onclick="cp(this)">Copy</button><pre>npx create-next-app@latest my-app
+cd my-app
+npm run dev      # 開 http://localhost:3000
+npm run build    # 出街前打包
+npm start        # 行打包好嘅版
+npm install axios  # 裝套件</pre></div>
+
+<div class="card"><h3>② React Component 基本</h3><pre>// app/page.tsx — 呢個就係首頁
+export default function Home() {
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;你好！&lt;/h1&gt;
+      &lt;p&gt;呢度係 JSX，似 HTML 但係 JavaScript&lt;/p&gt;
+    &lt;/main&gt;
+  );
+}
+// 注意：class 要寫 className，onclick 要寫 onClick</pre></div>
+
+<div class="card"><h3>③ useState — 記住畫面狀態（最常用！）</h3><pre>"use client"; // 有互動就要寫呢句喺檔案最頂
+import { useState } from "react";
+
+export default function Counter() {
+  const [count, setCount] = useState(0);
+  return &lt;button onClick={() =&gt; setCount(count + 1)}&gt;撳咗 {count} 次&lt;/button&gt;;
+}
+// PHP 對照：唔使 refresh，改 count 畫面即刻變</pre></div>
+
+<div class="card"><h3>④ 表單 + 輸入</h3><pre>"use client";
+import { useState } from "react";
+export default function Form() {
+  const [name, setName] = useState("");
+  return (
+    &lt;&gt;
+      &lt;input value={name} onChange={(e) =&gt; setName(e.target.value)} placeholder="輸入名" /&gt;
+      &lt;p&gt;你好，{name}&lt;/p&gt;
+    &lt;/&gt;
+  );
+}</pre></div>
+
+<div class="card"><h3>⑤ useEffect + Fetch 拎資料（即係你識嘅 AJAX）</h3><pre>"use client";
+import { useState, useEffect } from "react";
+export default function Users() {
+  const [list, setList] = useState([]);
+  useEffect(() =&gt; {
+    fetch("/api/users").then(r =&gt; r.json()).then(setList);
+  }, []); // [] = 淨係開頁嗰陣行一次
+  return &lt;ul&gt;{list.map(u =&gt; &lt;li key={u.id}&gt;{u.name}&lt;/li&gt;)}&lt;/ul&gt;;
+}</pre></div>
+
+<div class="card"><h3>⑥ Next.js 跳頁 + 檔案即係網址</h3><pre>app/page.tsx          →  /
+app/about/page.tsx    →  /about
+app/users/[id]/page.tsx → /users/5   （[id] 係參數）
+
+import Link from "next/link";
+&lt;Link href="/about"&gt;去 About 頁&lt;/Link&gt;  // 唔好用 &lt;a&gt;，用 Link 先唔 refresh</pre></div>
+
+<div class="card"><h3>⑦ Next.js 後端 API（代替 PHP 檔案）</h3><pre>// app/api/users/route.ts
+import { NextResponse } from "next/server";
+export async function GET() {
+  return NextResponse.json([{ id: 1, name: "Dee" }]);
+}
+export async function POST(req: Request) {
+  const data = await req.json(); // 即係 PHP 嘅 json_decode(php://input)
+  return NextResponse.json({ msg: "收到：" + data.name });
+}</pre></div>
+
+<div class="card"><h3>⑧ TypeScript 基本</h3><pre>let name: string = "Dee";
+let age: number = 20;
+let ok: boolean = true;
+let list: string[] = ["蘋果", "橙"];
+
+type User = { id: number; name: string; email?: string }; // ? = 可有可無
+function hi(u: User): string { return "你好，" + u.name; }</pre></div>
+
+<div class="card"><h3>⑨ Tailwind CSS 基本</h3><pre>&lt;div className="flex gap-3 justify-center items-center p-4 bg-orange-100 rounded-xl"&gt;
+  &lt;h1 className="text-2xl font-bold text-orange-600"&gt;標題&lt;/h1&gt;
+  &lt;button className="bg-orange-500 text-white px-4 py-2 rounded-full hover:bg-orange-600"&gt;撳我&lt;/button&gt;
+&lt;/div&gt;
+&lt;!-- 對照：p-4=padding, m-4=margin, text-center, w-full, hidden, md:flex=大畫面先 flex --&gt;</pre></div>
+
+<div class="card"><h3>⑩ PHP 寫法 vs React / Next.js 寫法對照</h3>
+<table><tr><th>做咩</th><th>PHP</th><th>React / Next.js</th></tr>
+<tr><td>顯示變數</td><td>echo $name;</td><td>{name}</td></tr>
+<tr><td>判斷顯示</td><td>if($ok){ echo "得"; }</td><td>{ok &amp;&amp; &lt;p&gt;得&lt;/p&gt;}</td></tr>
+<tr><td>迴圈出清單</td><td>foreach($list as $u)</td><td>{list.map(u =&gt; &lt;li key={u.id}&gt;)}</td></tr>
+<tr><td>收表單</td><td>$_POST["name"]</td><td>useState + e.target.value</td></tr>
+<tr><td>拎資料</td><td>fetch("api.php")</td><td>fetch("/api/users") 一樣！</td></tr>
+<tr><td>後端檔案</td><td>hello.php</td><td>app/api/hello/route.ts</td></tr>
+<tr><td>跳頁</td><td>header("Location: ...")</td><td>router.push("/about")</td></tr>
+<tr><td>CSS class</td><td>class="box"</td><td>className="box"</td></tr></table></div>
+
+<div class="card"><h3>⚠️ React 常見出錯</h3><table><tr><th>問題</th><th>多數係咩事</th></tr><tr><td>useState 報錯</td><td>檔案最頂唔記得寫 "use client";</td></tr><tr><td>畫面唔更新</td><td>直接改 count，冇用 setCount()</td></tr><tr><td>清單警告 key</td><td>map 出嚟每項要加 key={u.id}</td></tr><tr><td>class 唔生效</td><td>JSX 要寫 className，唔係 class</td></tr><tr><td>npm run dev 開唔到</td><td>未 npm install / 未 cd 入 project 資料夾</td></tr></table></div>
 </section>
 </div></main>
 <script>
