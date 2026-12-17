@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>常用 HTML CSS JavaScript PHP AJAX MySQL 速查表</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;background:#fffaf0;color:#222;line-height:1.6;font-size:18px}
+header{position:sticky;top:0;background:#fffaf0;padding:14px 16px;border-bottom:3px solid #ff9f43;z-index:10}
+h1{margin:0;font-size:26px} .sub{color:#666;font-size:15px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px} nav a{background:#fff;border:2px solid #ff9f43;color:#d35400;text-decoration:none;padding:6px 12px;border-radius:999px;font-weight:700;font-size:16px}
+main{max-width:1100px;margin:auto;padding:16px}
+input{width:100%;padding:12px;border:2px solid #ddd;border-radius:10px;font-size:18px;margin:10px 0}
+section{margin:28px 0} h2{font-size:24px;border-left:8px solid #ff9f43;padding-left:10px;margin:18px 0 10px}
+.card{background:#fff;border:2px solid #ffe0b2;border-radius:14px;padding:14px;margin:12px 0}
+h3{margin:6px 0;font-size:20px;color:#e67e22} p{margin:6px 0}
+pre{background:#fff8e1;border:1px solid #ffe0b2;border-radius:10px;padding:12px;overflow:auto;font-size:15px;line-height:1.5;white-space:pre-wrap;word-break:break-all}
+code{background:#fff3d6;padding:2px 6px;border-radius:6px}
+table{width:100%;border-collapse:collapse;margin:8px 0} th,td{border:1px solid #ffd9a0;padding:8px;text-align:left} th{background:#ffe8c2}
+.badge{display:inline-block;background:#e8f8e8;border:1px solid #a8e6a8;padding:2px 8px;border-radius:999px;font-size:14px}
+.copy{float:right;background:#ff9f43;color:#fff;border:none;padding:6px 12px;border-radius:999px;cursor:pointer}
+@media print{header{position:static} nav,input,.copy{display:none} body{font-size:16px}}
+</style></head>
+<body>
+<header><h1>常用 HTML / CSS / JavaScript / PHP / AJAX / MySQL 速查表</h1><div class="sub">一頁睇晒 · 撳上面掣跳去邊部分 · 撳 Copy 複製 code · 全部 offline 睇到</div>
+<nav><a href="#html">HTML</a><a href="#css">CSS</a><a href="#js">JavaScript</a><a href="#php">PHP</a><a href="#ajax">AJAX / Fetch</a><a href="#mysql">MySQL</a><a href="#combo">綜合例子</a></nav></header>
+<main>
+<input id="q" placeholder="🔍 搜尋例如：flex / fetch / $_POST / PDO / SELECT …" oninput="f()">
+<div id="all">
+
+<section id="html"><h2>1. HTML 常用</h2>
+<div class="card"><h3>基本骨架</h3><p>每個網頁都要有呢個殼。</p><button class="copy" onclick="cp(this)">Copy</button><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="zh-Hant-HK"&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+&lt;title&gt;標題&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;內容喺呢度&lt;/body&gt;&lt;/html&gt;</pre></div>
+<div class="card"><h3>文字 / 排版</h3><pre>&lt;h1&gt;大標題&lt;/h1&gt; 到 &lt;h6&gt;細標題&lt;/h6&gt;
+&lt;p&gt;段落&lt;/p&gt;  &lt;br&gt; 換行  &lt;hr&gt; 分隔線
+&lt;b&gt;粗體&lt;/b&gt; &lt;i&gt;斜體&lt;/i&gt; &lt;u&gt;底線&lt;/u&gt;
+&lt;span&gt;細段文字&lt;/span&gt;  &lt;div&gt;一大舊區塊&lt;/div&gt;</pre></div>
+<div class="card"><h3>連結 / 圖片 / 清單</h3><pre>&lt;a href="https://example.com"&gt;撳我&lt;/a&gt;
+&lt;a href="#css"&gt;跳去本頁 CSS 部分&lt;/a&gt;
+&lt;img src="pic.jpg" alt="圖片說明" width="300"&gt;
+&lt;ul&gt;&lt;li&gt;點列&lt;/li&gt;&lt;li&gt;第二點&lt;/li&gt;&lt;/ul&gt;
+&lt;ol&gt;&lt;li&gt;編號 1&lt;/li&gt;&lt;li&gt;編號 2&lt;/li&gt;&lt;/ol&gt;</pre></div>
+<div class="card"><h3>表格</h3><pre>&lt;table&gt;&lt;tr&gt;&lt;th&gt;名&lt;/th&gt;&lt;th&gt;分&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;阿 Dee&lt;/td&gt;&lt;td&gt;100&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</pre></div>
+<div class="card"><h3>表單 Form — 最常用！</h3><p><span class="badge">記住：name 一定要有，PHP 先收到</span></p><pre>&lt;form action="save.php" method="POST"&gt;
+  &lt;input type="text" name="name" placeholder="輸入名" required&gt;
+  &lt;input type="email" name="email" placeholder="電郵"&gt;
+  &lt;input type="password" name="pw"&gt;
+  &lt;input type="number" name="age" min="0"&gt;
+  &lt;input type="date" name="day"&gt;
+  &lt;select name="city"&gt;&lt;option&gt;香港&lt;/option&gt;&lt;option&gt;九龍&lt;/option&gt;&lt;/select&gt;
+  &lt;textarea name="msg" rows="3"&gt;&lt;/textarea&gt;
+  &lt;label&gt;&lt;input type="checkbox" name="agree"&gt; 同意&lt;/label&gt;
+  &lt;button type="submit"&gt;送出&lt;/button&gt;
+&lt;/form&gt;</pre></div>
+<div class="card"><h3>其他常用</h3><pre>&lt;button onclick="hi()"&gt;撳我&lt;/button&gt;
+&lt;video src="a.mp4" controls&gt;&lt;/video&gt;
+&lt;audio src="a.mp3" controls&gt;&lt;/audio&gt;
+&lt;!-- 註解，唔會顯示 --&gt;</pre></div>
+</section>
+
+<section id="css"><h2>2. CSS 常用</h2>
+<div class="card"><h3>三種寫法</h3><pre>/* 1. 入面寫： */ &lt;div style="color:red"&gt;紅字&lt;/div&gt;
+/* 2. 頭頂寫： */ &lt;style&gt; p{color:blue} &lt;/style&gt;
+/* 3. 獨立檔案： */ &lt;link rel="stylesheet" href="style.css"&gt;</pre></div>
+<div class="card"><h3>選擇器 Selector</h3><pre>p { }          /* 全部 p */
+.box { }       /* class="box" */
+#top { }       /* id="top" */
+div p { }      /* div 入面嘅 p */
+a:hover { }    /* 滑鼠掂到先變 */
+input[type="text"] { }</pre></div>
+<div class="card"><h3>文字 + 盒子 Box</h3><pre>color: red;  font-size: 20px;  font-weight: bold;
+text-align: center;  line-height: 1.6;
+background: #fffaf0;  border: 2px solid #ff9f43;
+border-radius: 12px;  padding: 16px;  /* 內距 */
+margin: 12px auto;   /* 外距，auto = 置中 */
+width: 100%;  max-width: 800px;  height: auto;</pre></div>
+<div class="card"><h3>Flex 排版 — 最常用排版</h3><pre>.row{ display:flex; gap:12px; }
+.row{ justify-content: space-between; /* 左右散開 */ }
+.row{ justify-content: center; align-items: center; /* 置中 */ }
+.row{ flex-wrap: wrap; /* 太窄自動落下一行 */ }</pre></div>
+<div class="card"><h3>Grid / 定位 / 響應式</h3><pre>.grid{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+.box{ position: relative; } .tag{ position:absolute; top:8px; right:8px; }
+header{ position: sticky; top:0; } /* 黐住頂 */
+@media (max-width:600px){ .grid{grid-template-columns:1fr} p{font-size:16px} }</pre></div>
+</section>
+
+<section id="js"><h2>3. JavaScript 常用</h2>
+<div class="card"><h3>基本</h3><pre>let name = "Dee";  const PI = 3.14;  // let 可改，const 唔改
+console.log(name);  alert("Hello!");
+if(age &gt;= 18){ console.log("成年"); } else { console.log("未成年"); }
+for(let i=0;i&lt;3;i++){ console.log(i); } // 0,1,2</pre></div>
+<div class="card"><h3>攞元素 + 改內容</h3><pre>document.getElementById("box").textContent = "新文字";
+document.getElementById("box").innerHTML = "&lt;b&gt;粗體&lt;/b&gt;";
+document.getElementById("box").style.color = "red";
+document.querySelector(".box").classList.add("hide");</pre></div>
+<div class="card"><h3>事件 Event</h3><pre>&lt;button onclick="hi()"&gt;撳我&lt;/button&gt;
+function hi(){ alert("Hi!"); }
+
+document.getElementById("btn").addEventListener("click", function(){
+  alert("撳咗！");
+});
+document.getElementById("q").addEventListener("input", function(){
+  console.log(this.value); // 打咩字即刻知
+});</pre></div>
+<div class="card"><h3>表單取值 + 檢查</h3><pre>let v = document.getElementById("name").value;
+if(v.trim() === ""){ alert("唔好留空！"); }</pre></div>
+<div class="card"><h3>Array / Object / JSON</h3><pre>let a = ["蘋果","橙","蕉"]; a.push("梨"); a.length; // 4
+let user = { name:"Dee", age:20 };
+JSON.stringify(user); // 變文字，傳去 server
+JSON.parse('{"name":"Dee"}'); // 文字變返 object</pre></div>
+<div class="card"><h3>localStorage 記住嘢</h3><pre>localStorage.setItem("name","Dee");
+localStorage.getItem("name"); // "Dee"
+localStorage.removeItem("name");</pre></div>
+</section>
+
+<section id="php"><h2>4. PHP 常用</h2>
+<div class="card"><h3>開頭 + 顯示</h3><pre>&lt;?php
+echo "Hello!";           // 印出嚟
+$name = "Dee";           // 變數用 $ 開頭
+echo "Hi, " . $name;     // . 係接駁字串
+// 註解用 //
+?&gt;</pre></div>
+<div class="card"><h3>收 Form 資料 — 最常用！</h3><table><tr><th>Form 寫咩</th><th>PHP 收咩</th></tr><tr><td>method="GET"</td><td>$_GET["name"]</td></tr><tr><td>method="POST"</td><td>$_POST["name"]</td></tr><tr><td>網址 ?id=5</td><td>$_GET["id"]</td></tr></table><pre>&lt;?php
+if($_SERVER["REQUEST_METHOD"] === "POST"){
+  $name = $_POST["name"] ?? ""; // 冇填就當空字串
+  $name = htmlspecialchars(trim($name)); // 防 XSS，斬空格
+  if($name === ""){ echo "唔好留空"; exit; }
+  echo "你好，" . $name;
+}
+?&gt;</pre></div>
+<div class="card"><h3>判斷 / 迴圈 / 陣列</h3><pre>$score = 85;
+if($score &gt;= 60){ echo "合格"; } else { echo "唔合格"; }
+
+$fruits = ["蘋果","橙"];
+foreach($fruits as $f){ echo $f; }
+for($i=0; $i&lt;3; $i++){ echo $i; }
+
+$user = ["name"=&gt;"Dee","age"=&gt;20];
+echo $user["name"];</pre></div>
+<div class="card"><h3>Session / Cookie / 跳頁</h3><pre>session_start();
+$_SESSION["user"] = "Dee"; // 登入記住邊個
+echo $_SESSION["user"] ?? "未登入";
+setcookie("lang","zh", time()+86400); // 記 1 日
+header("Location: home.php"); exit; // 跳頁，前面唔好有 echo</pre></div>
+<div class="card"><h3>Include + JSON 回應（俾 AJAX 用）</h3><pre>include "db.php"; // 引入另一個檔案
+require "config.php";
+
+header("Content-Type: application/json");
+echo json_encode(["ok"=&gt;true, "msg"=&gt;"收到！"]);</pre></div>
+</section>
+
+<section id="ajax"><h2>5. AJAX / Fetch 常用 — 唔洗 Refresh 都拎到資料</h2>
+<div class="card"><h3>概念一句記</h3><p>JS 問 PHP 拎資料 → PHP 用 <code>json_encode</code> 答 → JS 用 <code>.json()</code> 拆開 → 改畫面，成個過程頁面唔會 reload。</p></div>
+<div class="card"><h3>Fetch GET（最常用）</h3><button class="copy" onclick="cp(this)">Copy</button><pre>fetch("api.php?id=5")
+  .then(r =&gt; r.json())
+  .then(data =&gt; {
+    console.log(data);
+    document.getElementById("box").textContent = data.msg;
+  })
+  .catch(err =&gt; console.log("錯咗：", err));</pre></div>
+<div class="card"><h3>Fetch POST 送 Form 去 PHP</h3><pre>let fd = new FormData();
+fd.append("name", document.getElementById("name").value);
+
+fetch("save.php", { method:"POST", body: fd })
+  .then(r =&gt; r.json())
+  .then(d =&gt; alert(d.msg));</pre>
+<p>PHP 果邊：<code>$name = $_POST["name"] ?? "";</code></p></div>
+<div class="card"><h3>Fetch POST 送 JSON</h3><pre>fetch("save.php", {
+  method:"POST",
+  headers:{ "Content-Type":"application/json" },
+  body: JSON.stringify({ name:"Dee", age:20 })
+}).then(r =&gt; r.json()).then(d =&gt; console.log(d));</pre>
+<p>PHP 果邊要咁收：<code>$data = json_decode(file_get_contents("php://input"), true); $name = $data["name"];</code></p></div>
+<div class="card"><h3>async / await 寫法（易睇啲）</h3><pre>async function load(){
+  try{
+    let r = await fetch("api.php");
+    let data = await r.json();
+    console.log(data);
+  }catch(e){ alert("連唔到 server"); }
+}
+load();</pre></div>
+<div class="card"><h3>舊式 XMLHttpRequest（考試有時會問）</h3><pre>let xhr = new XMLHttpRequest();
+xhr.open("GET", "api.php", true);
+xhr.onload = function(){ console.log(this.responseText); };
+xhr.send();</pre></div>
+</section>
+
+
+<section id="mysql"><h2>6. MySQL 常用 — 用 PHP + PDO 最安全</h2>
+<div class="card"><h3>概念一句記</h3><p>HTML 表單 → JS Fetch → PHP → <b>PDO</b> 問 MySQL → MySQL 答返資料 → PHP 用 <code>json_encode</code> 俾返 JS。記住：<b>唔好直接將變數放入 SQL</b>，一定要用 <code>?</code> + <code>execute()</code>，先防到 SQL Injection。</p>
+<table><tr><th>做咩</th><th>SQL 關鍵字</th></tr><tr><td>拎資料</td><td>SELECT</td></tr><tr><td>新增</td><td>INSERT INTO</td></tr><tr><td>改資料</td><td>UPDATE … SET … WHERE</td></tr><tr><td>刪除</td><td>DELETE FROM … WHERE</td></tr><tr><td>開表 / 改表</td><td>CREATE TABLE / ALTER TABLE</td></tr></table></div>
+
+<div class="card"><h3>① 開 Database + 開表（phpMyAdmin / MySQL 入面跑一次就得）</h3><button class="copy" onclick="cp(this)">Copy</button><pre>CREATE DATABASE mydb CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE mydb;
+
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(50) NOT NULL,
+  email VARCHAR(100) UNIQUE,
+  age INT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);</pre><p>💡 <code>utf8mb4</code> = 中文 + emoji 都唔會亂碼。 <code>AUTO_INCREMENT</code> = id 自動加 1。</p></div>
+
+<div class="card"><h3>② PHP 連 MySQL — db.php（成個 project 共用呢個檔案）</h3><button class="copy" onclick="cp(this)">Copy</button><pre>&lt;?php
+// db.php — 其他 PHP 檔案 include 佢就連到
+$host = "localhost";
+$db   = "mydb";
+$user = "root";
+$pass = ""; // XAMPP 預設冇密碼，正式 server 一定要改
+
+try {
+  $pdo = new PDO("mysql:host=$host;dbname=$db;charset=utf8mb4", $user, $pass);
+  $pdo-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch(PDOException $e) {
+  die("連唔到資料庫：" . $e-&gt;getMessage());
+}
+?&gt;</pre>
+<p>用 <code>include "db.php";</code> 之後，個 <code>$pdo</code> 就可以直接用。</p></div>
+
+<div class="card"><h3>③ SELECT 拎資料</h3><pre>include "db.php";
+
+// 拎全部
+$stmt = $pdo-&gt;query("SELECT * FROM users ORDER BY id DESC");
+$users = $stmt-&gt;fetchAll(PDO::FETCH_ASSOC);
+foreach($users as $u){ echo $u["name"] . " / " . $u["email"] . "&lt;br&gt;"; }
+
+// 有條件拎 — 一定要用 ? + execute，唔好串字串！
+$stmt = $pdo-&gt;prepare("SELECT * FROM users WHERE id = ?");
+$stmt-&gt;execute([$_GET["id"] ?? 0]);
+$user = $stmt-&gt;fetch(PDO::FETCH_ASSOC); // 得一筆
+
+// 搜尋（LIKE）
+$stmt = $pdo-&gt;prepare("SELECT * FROM users WHERE name LIKE ?");
+$stmt-&gt;execute(["%" . $keyword . "%"]);
+$list = $stmt-&gt;fetchAll(PDO::FETCH_ASSOC);</pre></div>
+
+<div class="card"><h3>④ INSERT 新增</h3><button class="copy" onclick="cp(this)">Copy</button><pre>include "db.php";
+$stmt = $pdo-&gt;prepare("INSERT INTO users (name, email, age) VALUES (?, ?, ?)");
+$stmt-&gt;execute([$name, $email, $age]);
+
+echo "新 ID 係：" . $pdo-&gt;lastInsertId();</pre></div>
+
+<div class="card"><h3>⑤ UPDATE 改 + DELETE 刪</h3><pre>// 改 — 記住一定要有 WHERE，冇 WHERE 會改晒成個表！
+$stmt = $pdo-&gt;prepare("UPDATE users SET name = ?, age = ? WHERE id = ?");
+$stmt-&gt;execute([$name, $age, $id]);
+
+// 刪
+$stmt = $pdo-&gt;prepare("DELETE FROM users WHERE id = ?");
+$stmt-&gt;execute([$id]);
+echo "刪咗 " . $stmt-&gt;rowCount() . " 筆";</pre></div>
+
+<div class="card"><h3>⑥ 常用 SELECT 句式速查</h3><pre>SELECT * FROM users;                          // 全部
+SELECT name, email FROM users;                // 淨係拎兩欄
+SELECT * FROM users WHERE age &gt;= 18;          // 條件
+SELECT * FROM users ORDER BY age DESC LIMIT 10; // 最年長 10 個
+SELECT COUNT(*) AS total FROM users;           // 數有幾多筆
+SELECT * FROM users WHERE email IS NULL;       // 冇填 email 嘅
+SELECT * FROM users WHERE age BETWEEN 18 AND 30;</pre></div>
+
+<div class="card"><h3>⑦ 俾 AJAX 用：PHP 拎完 MySQL → 回 JSON</h3><pre>&lt;?php
+// api_users.php
+include "db.php";
+header("Content-Type: application/json");
+$stmt = $pdo-&gt;query("SELECT id, name, email FROM users ORDER BY id DESC");
+echo json_encode($stmt-&gt;fetchAll(PDO::FETCH_ASSOC));
+?&gt;</pre><pre>// JS 果邊
+fetch("api_users.php").then(r =&gt; r.json()).then(list =&gt; {
+  list.forEach(u =&gt; console.log(u.name, u.email));
+});</pre></div>
+
+<div class="card"><h3>⚠️ MySQL 常見出錯</h3><table><tr><th>問題</th><th>多數係咩事</th></tr><tr><td>連唔到資料庫</td><td>XAMPP 嘅 MySQL 未 Start / database 名打錯 / 密碼錯</td></tr><tr><td>中文變亂碼 / ???</td><td>Database + Table + PDO 三個位都要 utf8mb4，HTML 都要有 &lt;meta charset="UTF-8"&gt;</td></tr><tr><td>UPDATE 改晒成個表</td><td>唔記得寫 WHERE</td></tr><tr><td>INSERT 話 Duplicate</td><td>email 設咗 UNIQUE，重複咗</td></tr><tr><td>prepare 報錯</td><td>SQL 句式打錯字 / 表名 / 欄名唔啱，喺 phpMyAdmin 試咗先再貼返入 PHP</td></tr><tr><td>收唔到 $_POST</td><td>Fetch 送 JSON 嗰陣，PHP 要用 json_decode(file_get_contents("php://input"), true) 收，唔係 $_POST</td></tr></table></div>
+</section>
+<section id="combo"><h2>7. 綜合例子：撳掣 → AJAX → PHP → 返嚟改畫面</h2>
+<div class="card"><h3>① HTML + JS（index.html）</h3><pre>&lt;input id="name" placeholder="輸入名"&gt;
+&lt;button onclick="send()"&gt;送出&lt;/button&gt;
+&lt;p id="result"&gt;&lt;/p&gt;
+&lt;script&gt;
+async function send(){
+  let fd = new FormData();
+  fd.append("name", document.getElementById("name").value);
+  let r = await fetch("hello.php", {method:"POST", body:fd});
+  let d = await r.json();
+  document.getElementById("result").textContent = d.msg;
+}
+&lt;/script&gt;</pre></div>
+<div class="card"><h3>② PHP（hello.php）</h3><pre>&lt;?php
+header("Content-Type: application/json");
+$name = htmlspecialchars(trim($_POST["name"] ?? ""));
+if($name === ""){ echo json_encode(["msg"=&gt;"唔好留空！"]); exit; }
+echo json_encode(["msg"=&gt;"你好，" . $name . "！收到喇"]);
+?&gt;</pre></div>
+
+<div class="card"><h3>③ PHP + MySQL（save.php）— 收到就存入資料庫</h3><pre>&lt;?php
+include "db.php";
+header("Content-Type: application/json");
+$name = htmlspecialchars(trim($_POST["name"] ?? ""));
+if($name === ""){ echo json_encode(["msg"=&gt;"唔好留空！"]); exit; }
+$stmt = $pdo-&gt;prepare("INSERT INTO users (name) VALUES (?)");
+$stmt-&gt;execute([$name]);
+echo json_encode(["msg"=&gt;"你好，" . $name . "！已經存入資料庫，ID 係 " . $pdo-&gt;lastInsertId()]);
+?&gt;</pre></div>
+<div class="card"><h3>⚠️ 常見出錯速查</h3><table><tr><th>問題</th><th>多數係咩事</th></tr><tr><td>PHP 收唔到資料</td><td>input 冇寫 name / method 錯咗 GET vs POST</td></tr><tr><td>Fetch 報錯 / 空白</td><td>要用 http://localhost 開，唔好直接雙擊 .html；睇 Console (F12)</td></tr><tr><td>header 跳頁失靈</td><td>header 前面有 echo / 空格 / BOM</td></tr><tr><td>中文亂碼</td><td>記得 &lt;meta charset="UTF-8"&gt; + PHP 檔案存做 UTF-8</td></tr><tr><td>CSS 唔生效</td><td>link 路徑錯 / 瀏覽器 cache，撳 Ctrl+F5 硬 refresh</td></tr></table></div>
+</section>
+</div></main>
+<script>
+function cp(b){let t=b.nextElementSibling.innerText;navigator.clipboard.writeText(t).then(()=>{b.textContent="已複製 ✓";setTimeout(()=>b.textContent="Copy",1200)})}
+function f(){let q=document.getElementById("q").value.toLowerCase();document.querySelectorAll(".card").forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(q)?"":"none"})}
+</script></body></html>
