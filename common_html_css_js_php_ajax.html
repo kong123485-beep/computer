@@ -20,46 +20,350 @@
 :where(code, pre, kbd, samp) {
   font-family: "Optimistic Mono", ui-monospace, monospace;
 }
-</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>溫習筆記 · 主頁</title><style>
-*{box-sizing:border-box}body{margin:0;overflow-x:hidden;background:#f4f6f8;color:#1c2733;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.6;font-size:16px}
-header{background:#fff;border-bottom:1px solid #e2e8ee;padding:22px 16px 16px}header h1{font-size:24px;margin:0;line-height:1.3}header p{margin:8px 0 0;color:#5b6b7a;font-size:14px}
-.wrap{max-width:820px;margin:auto;padding:14px 14px 40px}.search input{width:100%;padding:13px 14px;border:1px solid #d5dce3;border-radius:12px;font-size:16px;background:#fff}
-h2{font-size:18px;margin:26px 4px 10px;color:#0f3d5c}.grid{display:grid;gap:12px}@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-a.card{display:block;background:#fff;border:1px solid #e2e8ee;border-radius:16px;padding:16px;text-decoration:none;color:inherit;box-shadow:0 1px 4px rgba(0,0,0,.05)}a.card:active{transform:scale(.99)}
-.badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;padding:4px 9px;border-radius:999px;margin-bottom:9px}
-.card h3{font-size:18px;margin:0 0 6px}.card p{font-size:14px;color:#5b6b7a;margin:0;overflow-wrap:anywhere}.file{margin-top:11px;font-size:12px;color:#8a99a8;word-break:break-all}.go{margin-top:12px;color:#0f6fa8;font-weight:700;font-size:14px}
-.note{background:#fff8e1;border-left:4px solid #f2a900;border-radius:10px;padding:12px 14px;font-size:14px;margin-top:18px}
-footer{text-align:center;color:#8a99a8;font-size:13px;padding:24px 0}.hide{display:none!important}
-</style></head><body>
-<header><div style="max-width:820px;margin:auto"><h1>📚 溫習筆記 · 主頁</h1><p>全部筆記同計算機，一個主頁入晒 · 手機版 · 淺色底</p></div></header>
-<div class="wrap">
-<div class="search"><input id="q" placeholder="搜尋，例如：CCNA、DSE、計算機、Swift、LeetCode、HTML、PHP、MySQL…" oninput="filter()"></div>
+</style><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>常用 HTML CSS JavaScript PHP AJAX MySQL React Next.js 速查表</title>
+<style>
+*{box-sizing:border-box}html,body{width:100%;max-width:100%;overflow-x:hidden}header,main,section,.card,pre,table{max-width:100%}img,video{max-width:100%;height:auto}body{margin:0;overflow-x:hidden;max-width:100vw;font-family:system-ui,-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;background:#fffaf0;color:#222;line-height:1.6;font-size:18px}
+header{position:sticky;top:0;background:#fffaf0;padding:14px 16px;border-bottom:3px solid #ff9f43;z-index:10}
+h1{margin:0;font-size:26px;overflow-wrap:anywhere} .sub{color:#666;font-size:15px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px} nav a{background:#fff;border:2px solid #ff9f43;color:#d35400;text-decoration:none;padding:6px 12px;border-radius:999px;font-weight:700;font-size:16px}
+main{max-width:1100px;width:100%;margin:auto;padding:16px}
+input{width:100%;padding:12px;border:2px solid #ddd;border-radius:10px;font-size:18px;margin:10px 0}
+section{margin:28px 0} h2{font-size:24px;border-left:8px solid #ff9f43;padding-left:10px;margin:18px 0 10px}
+.card{background:#fff;border:2px solid #ffe0b2;border-radius:14px;padding:14px;margin:12px 0;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+h3{margin:6px 0;font-size:20px;color:#e67e22} p{margin:6px 0}
+pre{max-width:100%;background:#fff8e1;border:1px solid #ffe0b2;border-radius:10px;padding:12px;overflow:auto;font-size:15px;line-height:1.5;white-space:pre-wrap;word-break:break-all}
+code{background:#fff3d6;padding:2px 6px;border-radius:6px;overflow-wrap:anywhere;word-break:break-all}
+table{width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse;margin:8px 0} th,td{border:1px solid #ffd9a0;padding:8px;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{background:#ffe8c2}
+.badge{display:inline-block;background:#e8f8e8;border:1px solid #a8e6a8;padding:2px 8px;border-radius:999px;font-size:14px}
+.copy{float:right;background:#ff9f43;color:#fff;border:none;padding:6px 12px;border-radius:999px;cursor:pointer}
+@media print{header{position:static} nav,input,.copy{display:none} body{font-size:16px}}
+</style></head>
+<body>
+<header><h1>常用 HTML / CSS / JavaScript / PHP / AJAX / MySQL / React / Next.js 速查表</h1><div class="sub">一頁睇晒 · 撳上面掣跳去邊部分 · 撳 Copy 複製 code · 全部 offline 睇到</div>
+<nav><a href="#html">HTML</a><a href="#css">CSS</a><a href="#js">JavaScript</a><a href="#php">PHP</a><a href="#ajax">AJAX / Fetch</a><a href="#mysql">MySQL</a><a href="#combo">綜合例子</a><a href="#react">React / Next.js</a></nav></header>
+<main>
+<input id="q" placeholder="🔍 搜尋例如：flex / fetch / $_POST / onclick …" oninput="f()">
+<div id="all">
 
-<h2>證書考試 · 筆記</h2>
-<div class="grid" id="cert">
-<a class="card" href="CCNA-Notes-Complete.html"><span class="badge" style="background:#ecebff;color:#4b3fd1">CCNA 200-301</span><h3>CCNA Notes Complete</h3><p>End-to-end CCNA v1.1 syllabus. Network fundamentals, IP connectivity, IP services, security fundamentals, automation &amp; programmability.</p><div class="file">CCNA-Notes-Complete.html</div><div class="go">開啟筆記 →</div></a>
-<a class="card" href="Ccnp-Enterprise.html"><span class="badge" style="background:#ddf7f8;color:#0b6b74">CCNP ENTERPRISE</span><h3>CCNP Enterprise</h3><p>Advanced enterprise infrastructure. Dual-stack architecture, BGP, VPN services, network assurance, SDA, SD-WAN.</p><div class="file">Ccnp-Enterprise.html</div><div class="go">開啟筆記 →</div></a>
-<a class="card" href="cissp-notes.html"><span class="badge" style="background:#f3e8ff;color:#6b21a8">CISSP</span><h3>CISSP Notes</h3><p>Complete CISSP 8-domain revision. Security &amp; Risk Management, Asset Security, Security Architecture, Network Security, IAM, Security Assessment, Security Operations, SDLC.</p><div class="file">cissp-notes.html</div><div class="go">開啟筆記 →</div></a>
-<a class="card" href="DSE-ICT-Notes-2026.html"><span class="badge" style="background:#dcfce7;color:#166534">HKDSE ICT 2026</span><h3>DSE ICT Notes 2026</h3><p>HKDSE ICT compulsory + elective complete revision. Algorithms, databases, networking, exam-style Q&amp;A.</p><div class="file">DSE-ICT-Notes-2026.html</div><div class="go">開啟筆記 →</div></a>
-</div>
+<section id="html"><h2>1. HTML 常用</h2>
+<div class="card"><h3>基本骨架</h3><p>每個網頁都要有呢個殼。</p><button class="copy" onclick="cp(this)">Copy</button><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="zh-Hant-HK"&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"&gt;
+&lt;title&gt;標題&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;內容喺呢度&lt;/body&gt;&lt;/html&gt;</pre></div>
+<div class="card"><h3>文字 / 排版</h3><pre>&lt;h1&gt;大標題&lt;/h1&gt; 到 &lt;h6&gt;細標題&lt;/h6&gt;
+&lt;p&gt;段落&lt;/p&gt;  &lt;br&gt; 換行  &lt;hr&gt; 分隔線
+&lt;b&gt;粗體&lt;/b&gt; &lt;i&gt;斜體&lt;/i&gt; &lt;u&gt;底線&lt;/u&gt;
+&lt;span&gt;細段文字&lt;/span&gt;  &lt;div&gt;一大舊區塊&lt;/div&gt;</pre></div>
+<div class="card"><h3>連結 / 圖片 / 清單</h3><pre>&lt;a href="https://example.com"&gt;撳我&lt;/a&gt;
+&lt;a href="#css"&gt;跳去本頁 CSS 部分&lt;/a&gt;
+&lt;img src="pic.jpg" alt="圖片說明" width="300"&gt;
+&lt;ul&gt;&lt;li&gt;點列&lt;/li&gt;&lt;li&gt;第二點&lt;/li&gt;&lt;/ul&gt;
+&lt;ol&gt;&lt;li&gt;編號 1&lt;/li&gt;&lt;li&gt;編號 2&lt;/li&gt;&lt;/ol&gt;</pre></div>
+<div class="card"><h3>表格</h3><pre>&lt;table&gt;&lt;tr&gt;&lt;th&gt;名&lt;/th&gt;&lt;th&gt;分&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;阿 Dee&lt;/td&gt;&lt;td&gt;100&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</pre></div>
+<div class="card"><h3>tr / td / th 點分 — 唔好再撈亂</h3>
+<p><b>tr</b> = Table <b>Row</b> = 一<b>行</b>（橫）<br>
+<b>th</b> = Table <b>Header</b> = <b>標題格</b>（粗體置中，第一行用）<br>
+<b>td</b> = Table <b>Data</b> = <b>資料格</b>（普通內容）</p>
+<p>記法：<b>r = row 行，h = header 標題，d = data 資料</b>。次序永遠係：table 包 tr，tr 包 th/td。</p>
+<pre>&lt;table&gt;
+  &lt;tr&gt;                    &lt;!-- 第 1 行：標題 --&gt;
+    &lt;th&gt;名&lt;/th&gt; &lt;th&gt;分&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;                    &lt;!-- 第 2 行：資料 --&gt;
+    &lt;td&gt;阿 Dee&lt;/td&gt; &lt;td&gt;100&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;                    &lt;!-- 第 3 行：資料 --&gt;
+    &lt;td&gt;阿明&lt;/td&gt; &lt;td&gt;80&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</pre>
+<table><tr><th>名 ← th</th><th>分 ← th</th></tr><tr><td>阿 Dee ← td</td><td>100 ← td</td></tr><tr><td>阿明 ← td</td><td>80 ← td</td></tr></table>
+<p>⚠️ 常見錯：唔好將 td 放喺 tr 外面；一行有幾多格，下一行通常都要一樣多格。</p></div>
+<div class="card"><h3>表單 Form — 最常用！</h3><p><span class="badge">記住：name 一定要有，PHP 先收到</span></p><pre>&lt;form action="save.php" method="POST"&gt;
+  &lt;input type="text" name="name" placeholder="輸入名" required&gt;
+  &lt;input type="email" name="email" placeholder="電郵"&gt;
+  &lt;input type="password" name="pw"&gt;
+  &lt;input type="number" name="age" min="0"&gt;
+  &lt;input type="date" name="day"&gt;
+  &lt;select name="city"&gt;&lt;option&gt;香港&lt;/option&gt;&lt;option&gt;九龍&lt;/option&gt;&lt;/select&gt;
+  &lt;textarea name="msg" rows="3"&gt;&lt;/textarea&gt;
+  &lt;label&gt;&lt;input type="checkbox" name="agree"&gt; 同意&lt;/label&gt;
+  &lt;button type="submit"&gt;送出&lt;/button&gt;
+&lt;/form&gt;</pre></div>
+<div class="card"><h3>其他常用</h3><pre>&lt;button onclick="hi()"&gt;撳我&lt;/button&gt;
+&lt;video src="a.mp4" controls&gt;&lt;/video&gt;
+&lt;audio src="a.mp3" controls&gt;&lt;/audio&gt;
+&lt;!-- 註解，唔會顯示 --&gt;</pre></div>
+</section>
 
-<h2>計算機</h2>
-<div class="grid" id="calc">
-<a class="card" href="Finance-Calculator.html"><span class="badge" style="background:#ffedd5;color:#9a3412">FINANCE CALC</span><h3>Finance Calculator</h3><p>Finance ratio calculator. Liquidity, profitability, leverage, efficiency + P/E, P/B, P/S, Dividend Yield, PEG, plus TVM: PV, FV, NPV, IRR, EAR.</p><div class="file">Finance-Calculator.html</div><div class="go">開啟計算機 →</div></a>
-<a class="card" href="Lcci-Pro-Calculator.html"><span class="badge" style="background:#ffedd5;color:#9a3412">LCCI PRO CALC</span><h3>Lcci Pro Calculator</h3><p>Professional LCCI financial calculator. Tax, costing, depreciation, business calculations with exam-mode and practice mode.</p><div class="file">Lcci-Pro-Calculator.html</div><div class="go">開啟計算機 →</div></a>
-</div>
+<section id="css"><h2>2. CSS 常用</h2>
+<div class="card"><h3>三種寫法</h3><pre>/* 1. 入面寫： */ &lt;div style="color:red"&gt;紅字&lt;/div&gt;
+/* 2. 頭頂寫： */ &lt;style&gt; p{color:blue} &lt;/style&gt;
+/* 3. 獨立檔案： */ &lt;link rel="stylesheet" href="style.css"&gt;</pre></div>
+<div class="card"><h3>選擇器 Selector</h3><pre>p { }          /* 全部 p */
+.box { }       /* class="box" */
+#top { }       /* id="top" */
+div p { }      /* div 入面嘅 p */
+a:hover { }    /* 滑鼠掂到先變 */
+input[type="text"] { }</pre></div>
+<div class="card"><h3>文字 + 盒子 Box</h3><pre>color: red;  font-size: 20px;  font-weight: bold;
+text-align: center;  line-height: 1.6;
+background: #fffaf0;  border: 2px solid #ff9f43;
+border-radius: 12px;  padding: 16px;  /* 內距 */
+margin: 12px auto;   /* 外距，auto = 置中 */
+width: 100%;  max-width: 800px;  height: auto;</pre></div>
+<div class="card"><h3>Flex 排版 — 最常用排版</h3><pre>.row{ display:flex; gap:12px; }
+.row{ justify-content: space-between; /* 左右散開 */ }
+.row{ justify-content: center; align-items: center; /* 置中 */ }
+.row{ flex-wrap: wrap; /* 太窄自動落下一行 */ }</pre></div>
+<div class="card"><h3>Grid / 定位 / 響應式</h3><pre>.grid{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+.box{ position: relative; } .tag{ position:absolute; top:8px; right:8px; }
+header{ position: sticky; top:0; } /* 黐住頂 */
+@media (max-width:600px){ .grid{grid-template-columns:1fr} p{font-size:16px} }</pre></div>
+</section>
 
-<h2>寫 App · 面試題</h2>
-<div class="grid" id="coding">
-<a class="card" href="https://kong123485-beep.github.io/computer/leetcode_x5f_10_x5f_swift.html"><span class="badge" style="background:#e0f2fe;color:#075985">LEETCODE</span><h3>LeetCode 10 題 · Swift 新手必練</h3><p>新手入門 10 條 Easy 題，Swift 練邏輯 + 面試題型。每日做 1 條，好過一日做 10 條。</p><div class="file">leetcode_x5f_10_x5f_swift.html</div><div class="go">開啟筆記 →</div></a>
-<a class="card" href="https://kong123485-beep.github.io/computer/swift_x5f_app_x5f_syntax.html"><span class="badge" style="background:#fef9c3;color:#854d0e">SWIFT</span><h3>Swift 寫 App 常用語法</h3><p>寫 App 常用語法：var / let、Optional ??、@State、VStack / HStack、List、Navigation、TabView、Picker、Alert。</p><div class="file">swift_x5f_app_x5f_syntax.html</div><div class="go">開啟筆記 →</div></a>
-<a class="card" href="common_html_css_js_php_ajax.html"><span class="badge" style="background:#ffe8c2;color:#9a4a00">HTML · CSS · JS · PHP · AJAX · MYSQL</span><h3>常用 HTML / CSS / JavaScript / PHP / AJAX / MySQL 速查表</h3><p>一頁睇晒常用 command：表單、Flex、Fetch、$_POST、PDO 連 MySQL、SELECT / INSERT / UPDATE / DELETE，連綜合例子同常見出錯表。</p><div class="file">common_html_css_js_php_ajax.html</div><div class="go">開啟筆記 →</div></a>
-<a class="card" href="react_practice.html"><span class="badge" style="background:#e0f7ff;color:#0369a1">REACT 練習</span><h3>React 練習題 · 跟住打</h3><p>10 題由淺入深：Component、Props、useState、表單、清單、Todo、Fetch 拎資料。先自己打，卡住先睇答案，進度自動記住。</p><div class="file">react_practice.html</div><div class="go">開始練習 →</div></a>
-</div>
+<section id="js"><h2>3. JavaScript 常用</h2>
+<div class="card"><h3>基本</h3><pre>let name = "Dee";  const PI = 3.14;  // let 可改，const 唔改
+console.log(name);  alert("Hello!");
+if(age &gt;= 18){ console.log("成年"); } else { console.log("未成年"); }
+for(let i=0;i&lt;3;i++){ console.log(i); } // 0,1,2</pre></div>
+<div class="card"><h3>攞元素 + 改內容</h3><pre>document.getElementById("box").textContent = "新文字";
+document.getElementById("box").innerHTML = "&lt;b&gt;粗體&lt;/b&gt;";
+document.getElementById("box").style.color = "red";
+document.querySelector(".box").classList.add("hide");</pre></div>
+<div class="card"><h3>事件 Event</h3><pre>&lt;button onclick="hi()"&gt;撳我&lt;/button&gt;
+function hi(){ alert("Hi!"); }
 
-<div class="note"><b>已刪除 / 清走：</b>CCNA 200-301 Cheatsheet、README.md 連結、舊版黑色底、重複裝飾區塊。呢個 index 只保留上面 10 個真檔案，全部用相對連結（LeetCode / Swift 兩個用 GitHub 連結除外），同一個資料夾入面直接開到。</div>
-</div>
-<footer>溫習筆記 · 離線可用 · 建議用手機瀏覽器開啟</footer>
-<script>function filter(){var q=document.getElementById('q').value.trim().toLowerCase();document.querySelectorAll('a.card').forEach(c=>{c.classList.toggle('hide',q&&!c.textContent.toLowerCase().includes(q))})}</script>
-<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
+document.getElementById("btn").addEventListener("click", function(){
+  alert("撳咗！");
+});
+document.getElementById("q").addEventListener("input", function(){
+  console.log(this.value); // 打咩字即刻知
+});</pre></div>
+<div class="card"><h3>表單取值 + 檢查</h3><pre>let v = document.getElementById("name").value;
+if(v.trim() === ""){ alert("唔好留空！"); }</pre></div>
+<div class="card"><h3>Array / Object / JSON</h3><pre>let a = ["蘋果","橙","蕉"]; a.push("梨"); a.length; // 4
+let user = { name:"Dee", age:20 };
+JSON.stringify(user); // 變文字，傳去 server
+JSON.parse('{"name":"Dee"}'); // 文字變返 object</pre></div>
+<div class="card"><h3>localStorage 記住嘢</h3><pre>localStorage.setItem("name","Dee");
+localStorage.getItem("name"); // "Dee"
+localStorage.removeItem("name");</pre></div>
+</section>
+
+<section id="php"><h2>4. PHP 常用</h2>
+<div class="card"><h3>開頭 + 顯示</h3><pre>&lt;?php
+echo "Hello!";           // 印出嚟
+$name = "Dee";           // 變數用 $ 開頭
+echo "Hi, " . $name;     // . 係接駁字串
+// 註解用 //
+?&gt;</pre></div>
+<div class="card"><h3>收 Form 資料 — 最常用！</h3><table><tr><th>Form 寫咩</th><th>PHP 收咩</th></tr><tr><td>method="GET"</td><td>$_GET["name"]</td></tr><tr><td>method="POST"</td><td>$_POST["name"]</td></tr><tr><td>網址 ?id=5</td><td>$_GET["id"]</td></tr></table><pre>&lt;?php
+if($_SERVER["REQUEST_METHOD"] === "POST"){
+  $name = $_POST["name"] ?? ""; // 冇填就當空字串
+  $name = htmlspecialchars(trim($name)); // 防 XSS，斬空格
+  if($name === ""){ echo "唔好留空"; exit; }
+  echo "你好，" . $name;
+}
+?&gt;</pre></div>
+<div class="card"><h3>判斷 / 迴圈 / 陣列</h3><pre>$score = 85;
+if($score &gt;= 60){ echo "合格"; } else { echo "唔合格"; }
+
+$fruits = ["蘋果","橙"];
+foreach($fruits as $f){ echo $f; }
+for($i=0; $i&lt;3; $i++){ echo $i; }
+
+$user = ["name"=&gt;"Dee","age"=&gt;20];
+echo $user["name"];</pre></div>
+<div class="card"><h3>Session / Cookie / 跳頁</h3><pre>session_start();
+$_SESSION["user"] = "Dee"; // 登入記住邊個
+echo $_SESSION["user"] ?? "未登入";
+setcookie("lang","zh", time()+86400); // 記 1 日
+header("Location: home.php"); exit; // 跳頁，前面唔好有 echo</pre></div>
+<div class="card"><h3>Include + JSON 回應（俾 AJAX 用）</h3><pre>include "db.php"; // 引入另一個檔案
+require "config.php";
+
+header("Content-Type: application/json");
+echo json_encode(["ok"=&gt;true, "msg"=&gt;"收到！"]);</pre></div>
+</section>
+
+<section id="ajax"><h2>5. AJAX / Fetch 常用 — 唔洗 Refresh 都拎到資料</h2>
+<div class="card"><h3>概念一句記</h3><p>JS 問 PHP 拎資料 → PHP 用 <code>json_encode</code> 答 → JS 用 <code>.json()</code> 拆開 → 改畫面，成個過程頁面唔會 reload。</p></div>
+<div class="card"><h3>Fetch GET（最常用）</h3><button class="copy" onclick="cp(this)">Copy</button><pre>fetch("api.php?id=5")
+  .then(r =&gt; r.json())
+  .then(data =&gt; {
+    console.log(data);
+    document.getElementById("box").textContent = data.msg;
+  })
+  .catch(err =&gt; console.log("錯咗：", err));</pre></div>
+<div class="card"><h3>Fetch POST 送 Form 去 PHP</h3><pre>let fd = new FormData();
+fd.append("name", document.getElementById("name").value);
+
+fetch("save.php", { method:"POST", body: fd })
+  .then(r =&gt; r.json())
+  .then(d =&gt; alert(d.msg));</pre>
+<p>PHP 果邊：<code>$name = $_POST["name"] ?? "";</code></p></div>
+<div class="card"><h3>Fetch POST 送 JSON</h3><pre>fetch("save.php", {
+  method:"POST",
+  headers:{ "Content-Type":"application/json" },
+  body: JSON.stringify({ name:"Dee", age:20 })
+}).then(r =&gt; r.json()).then(d =&gt; console.log(d));</pre>
+<p>PHP 果邊要咁收：<code>$data = json_decode(file_get_contents("php://input"), true); $name = $data["name"];</code></p></div>
+<div class="card"><h3>async / await 寫法（易睇啲）</h3><pre>async function load(){
+  try{
+    let r = await fetch("api.php");
+    let data = await r.json();
+    console.log(data);
+  }catch(e){ alert("連唔到 server"); }
+}
+load();</pre></div>
+<div class="card"><h3>舊式 XMLHttpRequest（考試有時會問）</h3><pre>let xhr = new XMLHttpRequest();
+xhr.open("GET", "api.php", true);
+xhr.onload = function(){ console.log(this.responseText); };
+xhr.send();</pre></div>
+</section>
+
+<section id="mysql"><h2>6. MySQL 常用 — PHP + PDO</h2>
+<div class="card"><h3>開 Database + 開表</h3><pre>CREATE DATABASE mydb CHARACTER SET utf8mb4;
+USE mydb;
+CREATE TABLE users (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(50) NOT NULL, email VARCHAR(100) UNIQUE, age INT, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);</pre></div>
+<div class="card"><h3>db.php 連接</h3><pre>&lt;?php
+try{ $pdo=new PDO("mysql:host=localhost;dbname=mydb;charset=utf8mb4","root",""); $pdo-&gt;setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION); }
+catch(PDOException $e){ die("連唔到：".$e-&gt;getMessage()); }
+?&gt;</pre></div>
+<div class="card"><h3>SELECT / INSERT / UPDATE / DELETE</h3><p>一定要用 <code>?</code> + <code>execute()</code>，防 SQL Injection。</p><pre>include "db.php";
+$stmt=$pdo-&gt;prepare("SELECT * FROM users WHERE id=?"); $stmt-&gt;execute([$id]); $user=$stmt-&gt;fetch(PDO::FETCH_ASSOC);
+$stmt=$pdo-&gt;query("SELECT * FROM users ORDER BY id DESC"); $list=$stmt-&gt;fetchAll(PDO::FETCH_ASSOC);
+$stmt=$pdo-&gt;prepare("INSERT INTO users (name,email,age) VALUES (?,?,?)"); $stmt-&gt;execute([$name,$email,$age]); echo $pdo-&gt;lastInsertId();
+$stmt=$pdo-&gt;prepare("UPDATE users SET name=? WHERE id=?"); $stmt-&gt;execute([$name,$id]); // 記得 WHERE！
+$stmt=$pdo-&gt;prepare("DELETE FROM users WHERE id=?"); $stmt-&gt;execute([$id]);</pre></div>
+<div class="card"><h3>AJAX + MySQL</h3><pre>&lt;?php include "db.php"; header("Content-Type: application/json");
+echo json_encode($pdo-&gt;query("SELECT id,name,email FROM users ORDER BY id DESC")-&gt;fetchAll(PDO::FETCH_ASSOC)); ?&gt;</pre><pre>fetch("api_users.php").then(r=&gt;r.json()).then(list=&gt;list.forEach(u=&gt;console.log(u.name)))</pre></div>
+<div class="card"><h3>⚠️ 常見出錯</h3><table><tr><th>問題</th><th>原因</th></tr><tr><td>連唔到</td><td>MySQL 未 Start / db名密碼錯</td></tr><tr><td>中文亂碼</td><td>三處都要 utf8mb4</td></tr><tr><td>改晒成個表</td><td>唔記得 WHERE</td></tr><tr><td>Duplicate</td><td>UNIQUE 欄重複</td></tr></table></div>
+</section>
+<section id="combo"><h2>7. 綜合例子：撳掣 → AJAX → PHP → 返嚟改畫面</h2>
+<div class="card"><h3>① HTML + JS（index.html）</h3><pre>&lt;input id="name" placeholder="輸入名"&gt;
+&lt;button onclick="send()"&gt;送出&lt;/button&gt;
+&lt;p id="result"&gt;&lt;/p&gt;
+&lt;script&gt;
+async function send(){
+  let fd = new FormData();
+  fd.append("name", document.getElementById("name").value);
+  let r = await fetch("hello.php", {method:"POST", body:fd});
+  let d = await r.json();
+  document.getElementById("result").textContent = d.msg;
+}
+&lt;/script&gt;</pre></div>
+<div class="card"><h3>② PHP（hello.php）</h3><pre>&lt;?php
+header("Content-Type: application/json");
+$name = htmlspecialchars(trim($_POST["name"] ?? ""));
+if($name === ""){ echo json_encode(["msg"=&gt;"唔好留空！"]); exit; }
+echo json_encode(["msg"=&gt;"你好，" . $name . "！收到喇"]);
+?&gt;</pre></div>
+<div class="card"><h3>⚠️ 常見出錯速查</h3><table><tr><th>問題</th><th>多數係咩事</th></tr><tr><td>PHP 收唔到資料</td><td>input 冇寫 name / method 錯咗 GET vs POST</td></tr><tr><td>Fetch 報錯 / 空白</td><td>要用 http://localhost 開，唔好直接雙擊 .html；睇 Console (F12)</td></tr><tr><td>header 跳頁失靈</td><td>header 前面有 echo / 空格 / BOM</td></tr><tr><td>中文亂碼</td><td>記得 &lt;meta charset="UTF-8"&gt; + PHP 檔案存做 UTF-8</td></tr><tr><td>CSS 唔生效</td><td>link 路徑錯 / 瀏覽器 cache，撳 Ctrl+F5 硬 refresh</td></tr></table></div>
+</section>
+
+<section id="react"><h2>8. React / Next.js / TypeScript / Tailwind 常用</h2>
+<div class="card"><h3>概念一句記</h3><p>React = 用 JavaScript 砌畫面，一舊舊 <b>component</b> 重用。Next.js = React 之上包埋跳頁、後端 API、SEO。TypeScript = JavaScript + 型別檢查。Tailwind = 喺 class 度直接寫 CSS。</p></div>
+
+<div class="card"><h3>① 開新 project（Next.js）</h3><button class="copy" onclick="cp(this)">Copy</button><pre>npx create-next-app@latest my-app
+cd my-app
+npm run dev      # 開 http://localhost:3000
+npm run build    # 出街前打包
+npm start        # 行打包好嘅版
+npm install axios  # 裝套件</pre></div>
+
+<div class="card"><h3>② React Component 基本</h3><pre>// app/page.tsx — 呢個就係首頁
+export default function Home() {
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;你好！&lt;/h1&gt;
+      &lt;p&gt;呢度係 JSX，似 HTML 但係 JavaScript&lt;/p&gt;
+    &lt;/main&gt;
+  );
+}
+// 注意：class 要寫 className，onclick 要寫 onClick</pre></div>
+
+<div class="card"><h3>③ useState — 記住畫面狀態（最常用！）</h3><pre>"use client"; // 有互動就要寫呢句喺檔案最頂
+import { useState } from "react";
+
+export default function Counter() {
+  const [count, setCount] = useState(0);
+  return &lt;button onClick={() =&gt; setCount(count + 1)}&gt;撳咗 {count} 次&lt;/button&gt;;
+}
+// PHP 對照：唔使 refresh，改 count 畫面即刻變</pre></div>
+
+<div class="card"><h3>④ 表單 + 輸入</h3><pre>"use client";
+import { useState } from "react";
+export default function Form() {
+  const [name, setName] = useState("");
+  return (
+    &lt;&gt;
+      &lt;input value={name} onChange={(e) =&gt; setName(e.target.value)} placeholder="輸入名" /&gt;
+      &lt;p&gt;你好，{name}&lt;/p&gt;
+    &lt;/&gt;
+  );
+}</pre></div>
+
+<div class="card"><h3>⑤ useEffect + Fetch 拎資料（即係你識嘅 AJAX）</h3><pre>"use client";
+import { useState, useEffect } from "react";
+export default function Users() {
+  const [list, setList] = useState([]);
+  useEffect(() =&gt; {
+    fetch("/api/users").then(r =&gt; r.json()).then(setList);
+  }, []); // [] = 淨係開頁嗰陣行一次
+  return &lt;ul&gt;{list.map(u =&gt; &lt;li key={u.id}&gt;{u.name}&lt;/li&gt;)}&lt;/ul&gt;;
+}</pre></div>
+
+<div class="card"><h3>⑥ Next.js 跳頁 + 檔案即係網址</h3><pre>app/page.tsx          →  /
+app/about/page.tsx    →  /about
+app/users/[id]/page.tsx → /users/5   （[id] 係參數）
+
+import Link from "next/link";
+&lt;Link href="/about"&gt;去 About 頁&lt;/Link&gt;  // 唔好用 &lt;a&gt;，用 Link 先唔 refresh</pre></div>
+
+<div class="card"><h3>⑦ Next.js 後端 API（代替 PHP 檔案）</h3><pre>// app/api/users/route.ts
+import { NextResponse } from "next/server";
+export async function GET() {
+  return NextResponse.json([{ id: 1, name: "Dee" }]);
+}
+export async function POST(req: Request) {
+  const data = await req.json(); // 即係 PHP 嘅 json_decode(php://input)
+  return NextResponse.json({ msg: "收到：" + data.name });
+}</pre></div>
+
+<div class="card"><h3>⑧ TypeScript 基本</h3><pre>let name: string = "Dee";
+let age: number = 20;
+let ok: boolean = true;
+let list: string[] = ["蘋果", "橙"];
+
+type User = { id: number; name: string; email?: string }; // ? = 可有可無
+function hi(u: User): string { return "你好，" + u.name; }</pre></div>
+
+<div class="card"><h3>⑨ Tailwind CSS 基本</h3><pre>&lt;div className="flex gap-3 justify-center items-center p-4 bg-orange-100 rounded-xl"&gt;
+  &lt;h1 className="text-2xl font-bold text-orange-600"&gt;標題&lt;/h1&gt;
+  &lt;button className="bg-orange-500 text-white px-4 py-2 rounded-full hover:bg-orange-600"&gt;撳我&lt;/button&gt;
+&lt;/div&gt;
+&lt;!-- 對照：p-4=padding, m-4=margin, text-center, w-full, hidden, md:flex=大畫面先 flex --&gt;</pre></div>
+
+<div class="card"><h3>⑩ PHP 寫法 vs React / Next.js 寫法對照</h3>
+<table><tr><th>做咩</th><th>PHP</th><th>React / Next.js</th></tr>
+<tr><td>顯示變數</td><td>echo $name;</td><td>{name}</td></tr>
+<tr><td>判斷顯示</td><td>if($ok){ echo "得"; }</td><td>{ok &amp;&amp; &lt;p&gt;得&lt;/p&gt;}</td></tr>
+<tr><td>迴圈出清單</td><td>foreach($list as $u)</td><td>{list.map(u =&gt; &lt;li key={u.id}&gt;)}</td></tr>
+<tr><td>收表單</td><td>$_POST["name"]</td><td>useState + e.target.value</td></tr>
+<tr><td>拎資料</td><td>fetch("api.php")</td><td>fetch("/api/users") 一樣！</td></tr>
+<tr><td>後端檔案</td><td>hello.php</td><td>app/api/hello/route.ts</td></tr>
+<tr><td>跳頁</td><td>header("Location: ...")</td><td>router.push("/about")</td></tr>
+<tr><td>CSS class</td><td>class="box"</td><td>className="box"</td></tr></table></div>
+
+<div class="card"><h3>⚠️ React 常見出錯</h3><table><tr><th>問題</th><th>多數係咩事</th></tr><tr><td>useState 報錯</td><td>檔案最頂唔記得寫 "use client";</td></tr><tr><td>畫面唔更新</td><td>直接改 count，冇用 setCount()</td></tr><tr><td>清單警告 key</td><td>map 出嚟每項要加 key={u.id}</td></tr><tr><td>class 唔生效</td><td>JSX 要寫 className，唔係 class</td></tr><tr><td>npm run dev 開唔到</td><td>未 npm install / 未 cd 入 project 資料夾</td></tr></table></div>
+</section>
+</div></main>
+<script>
+function cp(b){let t=b.nextElementSibling.innerText;navigator.clipboard.writeText(t).then(()=>{b.textContent="已複製 ✓";setTimeout(()=>b.textContent="Copy",1200)})}
+function f(){let q=document.getElementById("q").value.toLowerCase();document.querySelectorAll(".card").forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(q)?"":"none"})}
+</script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
